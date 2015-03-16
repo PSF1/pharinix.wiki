@@ -45,7 +45,11 @@ if (!class_exists("commandTemplateEditorList")) {
 
         public static function runMe(&$params, $debug = true) {
 
+            // Get the list of templates
+
             $data = driverTools::lsDir("etc/templates/pages/", "*.xml");
+
+            // output, to the client, how json
 
             driverCommand::run("echoJson", $data["files"]);
 
