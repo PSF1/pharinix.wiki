@@ -24,6 +24,6 @@ if (!class_exists("commandNothing")) {
 }
 return new commandNothing();
 
-When Pharinix call driverCommand::run('nothing', ...), for example, it search the file 'nothing.php' in each path, load the file, and execute commandNothing::run($params).
+When Pharinix call driverCommand::run('nothing', ...), for example, it search the file 'nothing.php' in each path, load the file, and execute commandNothing::run($params). See <https://github.com/PSF1/pharinix/wiki/Database-information>
 
 If the user search help, how described at top of this text, Pharinix call commandNothing::getHelp.
