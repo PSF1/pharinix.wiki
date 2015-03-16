@@ -4,45 +4,73 @@ It don't consider HTML how the default output format, although if don't have oth
 
 A jQuery call to load a json result should be:
 
-$.ajax({
+`$.ajax({
+
     type: "POST",
+
     url:  "<?php echo CMS_DEFAULT_URL_BASE; ?>",
+
     data: {
+
         command: "templateEditorList",
+
         interface: 0, // Interface = 0 to don't load the HTML interface.
+
         }
+
 }).done(function ( data ) {
+
     // Do something...
-});
+
+});`
 
 This call can get something like:
 
-{
+`{
+
 "0":"etc\/templates\/pages\/default.xml",
+
 "1":"etc\/templates\/pages\/two_column.xml",
+
 "2":"etc\/templates\/pages\/two_column_right.xml"
-}
+
+}`
 
 And this is the implementation of the command templateEditorList:
 
+` 
 if (!class_exists("commandTemplateEditorList")) {
+
     class commandTemplateEditorList extends driverCommand {
 
         public static function runMe(&$params, $debug = true) {
+
             $data = driverTools::lsDir("etc/templates/pages/", "*.xml");
+
             driverCommand::run("echoJson", $data["files"]);
+
         }
 
         public static function getHelp() {
+
             return array(
+
                 "description" => "Echo a json list of templates. ['default', ...]}", 
+
                 "parameters" => array(), 
+
                 "response" => array()
+
             );
+
         }
+
     }
+
 }
+
 return new commandTemplateEditorList();
+` 
 
 So easy, no? :D
 
