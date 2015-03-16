@@ -1,6 +1,6 @@
 * Table `bin-path`
 
-List of paths of command0's groups. Pharinix search command in this paths.
+List of paths of command's groups. Pharinix search command in this paths.
 
 While in Linux commands names are case insensitive, in Windows aren't. When Pharinix find a file of a command stop search more, by that, if two commands have the some name in two diferents path it only run one of them.
 
