@@ -1,0 +1,29 @@
+Pharinix have help integrated over all commands. At home page you can see three blocks:
+
+* URL Decoder/Encoder: This block help to convert POST params to URL encoded string. This way you can pass params into the Direct command block.
+* Command help: Quick help about commands, type the command name y press help.
+* Direct command: With this you can execute a command, with the params required. At down left you can see a button called 'Command's help', it open a new windows with all commands and help about each one.
+
+All commands have the next structure:
+
+if (!class_exists("commandNothing")) {
+    class commandNothing extends driverCommand {
+
+        public static function runMe(&$params, $debug = true) {
+            if(CMS_DEBUG) echo "<i>I do nothing...</i>";
+        }
+
+        public static function getHelp() {
+            return array(
+                "description" => "Nothing to do", 
+                "parameters" => array(), 
+                "response" => array()
+            );
+        }
+    }
+}
+return new commandNothing();
+
+When Pharinix call driverCommand::run('nothing', ...), for example, it search the file 'nothing.php' in each path, load the file, and execute commandNothing::run($params).
+
+If the user search help, how described at top of this text, Pharinix call commandNothing::getHelp.
