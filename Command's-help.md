@@ -359,7 +359,12 @@ Show a form to get help about a command.
 
 Description
 
-Display commands help.
+Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
+
+Parameters
+
+* `cmd`: The command to query.
+
 
 ### Command `pageToHTML`
 
@@ -675,4 +680,4 @@ Responses
 
 
 
-Exported by `commandHelpWikiExport` at 2015-03-21 18:41:33
+Exported by `commandHelpWikiExport` at 2015-03-21 19:13:02
