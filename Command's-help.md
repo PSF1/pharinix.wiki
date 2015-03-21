@@ -2,6 +2,24 @@
 
 ## Package path 'bin/'
 
+### Command `addBooting`
+
+Description
+
+Add a command, with parameters, to the boot process. This will executed with each user petition.
+
+Parameters
+
+* `command`: Command to execute
+* `parameters`: Post string to put in the command.
+* `priority`: Priority of execution.
+
+
+Responses
+
+* `uid`: Unique ID to we can delete the boot command.
+
+
 ### Command `addUrl`
 
 Description
@@ -64,6 +82,17 @@ Description
 
 Start a echo buffered capture. The capture methods have control about stack of calls, please execute 'captureEndAll' to ensure that all this buffers are closed.
 
+### Command `delBooting`
+
+Description
+
+Delete a command from boot process.
+
+Parameters
+
+* `uid`: Reference ID of the boot command,
+
+
 ### Command `delUrl`
 
 Description
@@ -123,6 +152,12 @@ Responses
 
 * `list`: List of URLs
 
+
+### Command `listBooting`
+
+Description
+
+Get a list of commands from boot process.
 
 ### Command `man`
 
@@ -262,12 +297,7 @@ Parameters
 
 Description
 
-Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
-
-Parameters
-
-* `cmd`: The command to query.
-
+Display commands help.
 
 ### Command `commandHelpWikiExport`
 
@@ -329,12 +359,7 @@ Show a form to get help about a command.
 
 Description
 
-Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
-
-Parameters
-
-* `cmd`: The command to query.
-
+Display commands help.
 
 ### Command `pageToHTML`
 
@@ -650,4 +675,4 @@ Responses
 
 
 
-Exported by `commandHelpWikiExport` at 2015-03-21 17:40:36
+Exported by `commandHelpWikiExport` at 2015-03-21 18:41:33
