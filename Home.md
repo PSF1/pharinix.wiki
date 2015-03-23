@@ -4,3 +4,5 @@ This is a alpha version and it must grow, it is lacks of options and functions. 
 
 The background concept it's the use of minimalist commands, bits of code, that we can reuse easy with minimal footprint in resources. The source code have some comments, I recommed read it.
 
+Pharinix development home page:
+![](https://raw.githubusercontent.com/PSF1/pharinix/master/files/example_home.jpg)
