@@ -34,7 +34,7 @@ Parameters
 
 Responses
 
-* `ok`: TRUE si new URL added.
+* `ok`: TRUE if new URL added.
 * `msg`: If FALSE contain the error message.
 
 
@@ -151,6 +151,33 @@ Return a complete list of URL rewrites.
 Responses
 
 * `list`: List of URLs
+
+
+### Command `getVersion`
+
+Description
+
+Return Pharinix version.
+
+Responses
+
+* `version`: Pharinix version.
+
+
+### Command `isUrl`
+
+Description
+
+Query the rewrite list and return if the url is rewrited.
+
+Parameters
+
+* `url`: The URL to test.
+
+
+Responses
+
+* `ok`: TRUE if the URL exist.
 
 
 ### Command `listBooting`
@@ -376,6 +403,12 @@ Parameters
 
 * `page`: Page to convert, see 'url_rewrite' in table.
 
+
+### Command `phpInfo`
+
+Description
+
+Display phpInfo() response.
 
 ### Command `rewriteBasicList`
 
@@ -678,6 +711,42 @@ Responses
 * `basic`: True/False is a basic type
 
 
+## Package path 'bin/user/'
+
+### Command `endSession`
+
+Description
+
+Close the user session.
+
+### Command `getSession`
+
+Description
+
+Return user session data. Warning! It can display sensible data.
+
+Responses
+
+* `data`: Session array
 
 
-Exported by `commandHelpWikiExport` at 2015-03-21 19:13:02
+### Command `startSession`
+
+Description
+
+Start the user session.
+
+Parameters
+
+* `user`: User email to login.
+* `pass`: User password to login.
+
+
+Responses
+
+* `ok`: TRUE if session started.
+
+
+
+
+Exported by `commandHelpWikiExport` at 2015-03-27 23:16:27
