@@ -530,7 +530,7 @@ Add a new field to a node type
 Parameters
 
 * `name`: Field name
-* `type`: Field type: longtext, bool, datetime, double, integer, string, password, htmltext or other node type
+* `type`: Field type: longtext, bool, datetime, double, integer, string, password, htmltext, nodesec or other node type
 * `iskey`: Any other record can have some value. This funcionality is not using database implementation.
 * `len`: Field lenght if need it
 * `required`: True/false Required field
@@ -567,6 +567,24 @@ Responses
 * `ok`: True/False field added
 * `msg`: If error, it's a message about error
 * `nid`: ID of new node type
+
+
+### Command `delNode`
+
+Description
+
+Add a new node.
+
+Parameters
+
+* `nid`: Node ID to erase.
+* `nodetype`: Node type is from.
+
+
+Responses
+
+* `ok`: True/False node erased
+* `msg`: If error, it's a message about error
 
 
 ### Command `delNodeField`
@@ -713,6 +731,27 @@ Responses
 
 ## Package path 'bin/user/'
 
+### Command `addUser`
+
+Description
+
+Add a new user.
+
+Parameters
+
+* `mail`: Required. The user mail.
+* `pass`: Required. The password in plain text.
+* `name`: User name or nick, used how default group name too.
+* `title`: Required. User complete name.
+
+
+Responses
+
+* `ok`: TRUE if the user is added.
+* `msg`: If ok is FALSE contains the error message.
+* `nid`: If ok is TRUE contains the new user ID.
+
+
 ### Command `endSession`
 
 Description
@@ -749,4 +788,4 @@ Responses
 
 
 
-Exported by `commandHelpWikiExport` at 2015-03-27 23:16:27
+Exported 63 commands by `commandHelpWikiExport` at 2015-03-28 13:44:45
