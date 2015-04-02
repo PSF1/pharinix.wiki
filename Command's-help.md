@@ -573,7 +573,7 @@ Responses
 
 Description
 
-Add a new node.
+Delete a node.
 
 Parameters
 
@@ -735,14 +735,14 @@ Responses
 
 Description
 
-Add a new user.
+Add a new user. All parameters are requires.
 
 Parameters
 
-* `mail`: Required. The user mail.
-* `pass`: Required. The password in plain text.
+* `mail`: The user mail.
+* `pass`: The password in plain text.
 * `name`: User name or nick, used how default group name too.
-* `title`: Required. User complete name.
+* `title`: User complete name.
 
 
 Responses
@@ -750,6 +750,18 @@ Responses
 * `ok`: TRUE if the user is added.
 * `msg`: If ok is FALSE contains the error message.
 * `nid`: If ok is TRUE contains the new user ID.
+
+
+### Command `delUser`
+
+Description
+
+Delete a user by ID or mail.
+
+Parameters
+
+* `uid`: The user id.
+* `mail`: The user mail.
 
 
 ### Command `endSession`
@@ -788,4 +800,4 @@ Responses
 
 
 
-Exported 63 commands by `commandHelpWikiExport` at 2015-03-28 13:44:45
+Exported 64 commands by `commandHelpWikiExport` at 2015-04-02 23:50:08
