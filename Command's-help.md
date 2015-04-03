@@ -729,6 +729,24 @@ Responses
 * `basic`: True/False is a basic type
 
 
+### Command `updateNode`
+
+Description
+
+Update a node
+
+Parameters
+
+* `nodetype`: Node type of node to update.
+* `nid`: ID of node.
+
+
+Responses
+
+* `ok`: True/False node updated
+* `msg`: If error, it's a message about error
+
+
 ## Package path 'bin/user/'
 
 ### Command `addUser`
@@ -800,4 +818,4 @@ Responses
 
 
 
-Exported 64 commands by `commandHelpWikiExport` at 2015-04-02 23:50:08
+Exported 65 commands by `commandHelpWikiExport` at 2015-04-03 12:46:42
