@@ -20,6 +20,13 @@ Responses
 * `uid`: Unique ID to we can delete the boot command.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `addUrl`
 
 Description
@@ -36,6 +43,13 @@ Responses
 
 * `ok`: TRUE if new URL added.
 * `msg`: If FALSE contain the error message.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ### Command `batch`
@@ -59,6 +73,13 @@ Responses
 * `error`: If error is set to a string with the command and her input parameters, else will be unset.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `captureEnd`
 
 Description
@@ -70,17 +91,38 @@ Responses
 * `buffer`: The string captured.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `captureEndAll`
 
 Description
 
 Ensure that all the echo buffer are close ignoring her contents.
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `captureStart`
 
 Description
 
 Start a echo buffered capture. The capture methods have control about stack of calls, please execute 'captureEndAll' to ensure that all this buffers are closed.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `delBooting`
 
@@ -91,6 +133,13 @@ Delete a command from boot process.
 Parameters
 
 * `uid`: Reference ID of the boot command,
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ### Command `delUrl`
@@ -104,6 +153,13 @@ Parameters
 * `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `echoJson`
 
 Description
@@ -113,6 +169,13 @@ Echo to browser the JSON representation of parameters, try to change the HTTP he
 Parameters
 
 * `some`: It can receive any ammount of parameters.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `getBlocksFromTemplate`
@@ -131,6 +194,13 @@ Responses
 * `blocks`: Array of blocks places.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `getCommandHelp`
 
 Description
@@ -140,6 +210,13 @@ Command's help as array.
 Responses
 
 * `help`: Help grouped by bin path. array('bin/html' => array...)
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `getRWUrls`
@@ -153,6 +230,13 @@ Responses
 * `list`: List of URLs
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `getVersion`
 
 Description
@@ -162,6 +246,13 @@ Return Pharinix version.
 Responses
 
 * `version`: Pharinix version.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `isUrl`
@@ -180,11 +271,25 @@ Responses
 * `ok`: TRUE if the URL exist.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `listBooting`
 
 Description
 
 Get a list of commands from boot process.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `man`
 
@@ -202,6 +307,13 @@ Responses
 * `help`: The help array.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `newID`
 
 Description
@@ -213,11 +325,25 @@ Responses
 * `id`: The new unique ID string.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `nothing`
 
 Description
 
 Nothing to do
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `registerDebug`
 
@@ -228,6 +354,13 @@ Return the content of the commandDriver register.
 Responses
 
 * `val`: The commandDriver register array.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ### Command `sleep`
@@ -241,6 +374,13 @@ Parameters
 * `s`: Seconds to sleep, no more that 30.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `timeLimit`
 
 Description
@@ -250,6 +390,13 @@ Change the PHP execution time limit. WARNING: Handle with care, a bad use of tim
 Parameters
 
 * `s`: Seconds of new execution time limit. If is upper of 7200s, or is 0, the limit is set to 7200s.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ### Command `toJson`
@@ -268,6 +415,13 @@ Responses
 * `json`: The json string.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `trace`
 
 Description
@@ -281,11 +435,25 @@ Parameters
 * `return`: Array of responses
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `usageEnd`
 
 Description
 
 Capture final resources consumed
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 
 ## Package path 'bin/html/'
 
@@ -304,6 +472,13 @@ Parameters
 * `priority`: Order of blocks. Default 0, first.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `addPage`
 
 Description
@@ -320,11 +495,25 @@ Parameters
 * `url`: Optional page URL.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `commandHelp`
 
 Description
 
 Display commands help.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `commandHelpWikiExport`
 
@@ -335,6 +524,13 @@ Export commands help to a GitHub Wiki file.
 Parameters
 
 * `path`: File path where export.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `delPage`
@@ -348,6 +544,13 @@ Parameters
 * `name`: ID of page.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `echoHTML`
 
 Description
@@ -357,6 +560,13 @@ Eval, echo, a HTML+PHP code
 Parameters
 
 * `html`: String to evaluate.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `executeCommandOnline`
@@ -370,17 +580,38 @@ Parameters
 * `post`: Post's parameters encoded as string.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `iconsList`
 
 Description
 
 Display reference icon's list.
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `manHelpOnline`
 
 Description
 
 Show a form to get help about a command.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `manHTML`
 
@@ -391,6 +622,13 @@ Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this 
 Parameters
 
 * `cmd`: The command to query.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `pageToHTML`
@@ -404,11 +642,25 @@ Parameters
 * `page`: Page to convert, see 'url_rewrite' in table.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `phpInfo`
 
 Description
 
 Display phpInfo() response.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 
 ### Command `rewriteBasicList`
 
@@ -416,17 +668,38 @@ Description
 
 Echo a list of URLs in the system.
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `templateEditor`
 
 Description
 
 Show template grid editor.
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `templateEditorList`
 
 Description
 
 Echo a json list of templates. ['default', ...]}
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `templateEditorSave`
 
@@ -448,6 +721,13 @@ Responses
 * `msg`: In case of error the error message.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `templateToArray`
 
 Description
@@ -467,6 +747,13 @@ Responses
 * `body`: Body structure in HTML, it's parsed to template editor.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `textUrlEncoder`
 
 Description
@@ -474,17 +761,38 @@ Description
 Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons <a href="http://creativecommons.org/licenses/by-sa/2.0/" rel="license">Attribution-ShareAlike 2.0</a> License by <a href="http://meyerweb.com/eric/tools/dencoder/" target="_blank">Eric Meyer</a>.
 </p>
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `traceToHTML`
 
 Description
 
 Print trace information in HTML format
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `usageToHTML`
 
 Description
 
 Print resource consume in HTML format
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 
 ## Package path 'usr/bootstrap-form-builder/bin/'
 
@@ -494,11 +802,25 @@ Description
 
 Echo a form builder block.
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `blockLogin`
 
 Description
 
 Show a example login form
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 
 ## Package path 'bin/node_type/'
 
@@ -519,6 +841,13 @@ Responses
 * `ok`: True/False node added
 * `msg`: If error, it's a message about error
 * `nid`: ID of new node
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `addNodeField`
@@ -549,6 +878,13 @@ Responses
 * `msg`: If error, it's a message about error
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `addNodeType`
 
 Description
@@ -569,6 +905,13 @@ Responses
 * `nid`: ID of new node type
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `delNode`
 
 Description
@@ -587,6 +930,13 @@ Responses
 * `msg`: If error, it's a message about error
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `delNodeField`
 
 Description
@@ -599,6 +949,13 @@ Parameters
 * `name`: Node field name to erase
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `delNodeType`
 
 Description
@@ -608,6 +965,13 @@ Erase a node type. Note: This command alter the execution time limit and reset i
 Parameters
 
 * `name`: Node type to erase.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ### Command `getNode`
@@ -627,6 +991,13 @@ Responses
 * `node`: Array with node content indexed by field name.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `getNodeHtml`
 
 Description
@@ -637,6 +1008,13 @@ Parameters
 
 * `type`: Node type.
 * `node`: Node ID.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `getNodes`
@@ -660,6 +1038,13 @@ Parameters
 Responses
 
 * `rs`: Node array with the ID how index. Multivalued fields will be returned how related ID's array.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `getNodeTypeDef`
@@ -686,6 +1071,13 @@ Responses
 * `modifier_node_user`: Modifier ID.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `getNodeTypeDefHtml`
 
 Description
@@ -695,6 +1087,13 @@ Display definition of node type.
 Parameters
 
 * `nodetype`: Node type name
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `getNodeTypeId`
@@ -713,6 +1112,13 @@ Responses
 * `id`: ID of the node type. False if not found.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `isBasicNodeFieldType`
 
 Description
@@ -727,6 +1133,13 @@ Parameters
 Responses
 
 * `basic`: True/False is a basic type
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `updateNode`
@@ -745,6 +1158,13 @@ Responses
 
 * `ok`: True/False node updated
 * `msg`: If error, it's a message about error
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ## Package path 'bin/user/'
@@ -770,6 +1190,13 @@ Responses
 * `nid`: If ok is TRUE contains the new user ID.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `delUser`
 
 Description
@@ -782,11 +1209,25 @@ Parameters
 * `mail`: The user mail.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `endSession`
 
 Description
 
 Close the user session.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 
 ### Command `getSession`
 
@@ -797,6 +1238,13 @@ Return user session data. Warning! It can display sensible data.
 Responses
 
 * `data`: Session array
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `startSession`
@@ -816,6 +1264,13 @@ Responses
 * `ok`: TRUE if session started.
 
 
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
-Exported 65 commands by `commandHelpWikiExport` at 2015-04-03 12:46:42
+
+
+Exported 65 commands by `commandHelpWikiExport` at 2015-04-04 23:10:55
