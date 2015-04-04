@@ -765,7 +765,7 @@ Permissions
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `traceToHTML`
@@ -1273,4 +1273,4 @@ Permissions
 
 
 
-Exported 65 commands by `commandHelpWikiExport` at 2015-04-04 23:10:55
+Exported 65 commands by `commandHelpWikiExport` at 2015-04-05 00:18:28
