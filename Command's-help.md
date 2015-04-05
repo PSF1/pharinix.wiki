@@ -806,7 +806,7 @@ Permissions
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `blockLogin`
@@ -819,7 +819,7 @@ Permissions
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 
 ## Package path 'bin/node_type/'
@@ -1271,6 +1271,29 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `sudo`
+
+Description
+
+Change active user without logout and login. This is the unique method to get root access, super adminitration. A user can do sudo when it have sudoers group.
+
+Parameters
+
+* `user`: User email to suplant. Root is 'root@localhost'. If this parameter is empty then we exit sudo.
 
 
-Exported 65 commands by `commandHelpWikiExport` at 2015-04-05 00:18:28
+Responses
+
+* `ok`: TRUE if session started.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: sudoers
+* `Flags`: Owner: Group:Execute All:
+
+
+
+
+Exported 66 commands by `commandHelpWikiExport` at 2015-04-05 23:29:32
