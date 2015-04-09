@@ -178,6 +178,24 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `echoText`
+
+Description
+
+Echo to browser the print_r() representation of parameters, try to change the HTTP header to Content-type: text/plain.
+
+Parameters
+
+* `some`: It can receive any ammount of parameters.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `getBlocksFromTemplate`
 
 Description
@@ -1262,6 +1280,7 @@ Parameters
 Responses
 
 * `ok`: TRUE if session started.
+* `id`: Session ID to use how auth_token.
 
 
 Permissions
@@ -1296,4 +1315,4 @@ Permissions
 
 
 
-Exported 66 commands by `commandHelpWikiExport` at 2015-04-05 23:29:32
+Exported 67 commands by `commandHelpWikiExport` at 2015-04-09 19:18:39
