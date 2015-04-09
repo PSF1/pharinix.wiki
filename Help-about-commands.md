@@ -1,7 +1,7 @@
 Pharinix have help integrated over all commands. At home page you can see three blocks:
 
 * URL Decoder/Encoder: This block help to convert POST params to URL encoded string. This way you can pass params into the Direct command block.
-* Command help: Quick help about commands, type the command name y press help.
+* Command help: Quick help about commands, type the command name & press help.
 * Direct command: With this you can execute a command, with the params required. At down left you can see a button called 'Command's help', it open a new windows with all commands and help about each one.
 
 All commands have the next structure:
