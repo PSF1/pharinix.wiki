@@ -66,4 +66,3 @@ All the tables must have a indexed key field named 'id'.
 
 Notes:
 I encourage you to read first the tests files, and then read the source code.
-For now, Pharinix don't have user control because I like make user definition how a node type.

@@ -7,9 +7,7 @@
 
 ### Waiting completion of other tasks: 
 * A model of data type formatters to show node's forms or display content.
-* Access model, security, like *nix.
 
 ### Pedro working on:
-* Add commands to CRUD of nodes
-* Users and groups, over node model.
+* Control access over node model.
 * Add more bacth-eable commands, like grep, boolExec, paramsRekey, switcher, etc...

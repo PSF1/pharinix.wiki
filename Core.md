@@ -1,6 +1,6 @@
 Pharinix execute index.php on each user call, see .htaccess.
 
-It don't consider HTML how the default output format, although if don't have other it output HTML, param `interface=1`. Commands must output her results as array and if it's necessary translate to JSON, XML, HTML, or other, with help of commands like echoJson, param `interface=0`. With help of batch command we can output any results how json or xml.
+It don't consider HTML how the default output format, although if don't have other it output HTML, param `interface=1`. Commands must output her results as array and if it's necessary translate to JSON, XML, HTML, or other, with help of commands like echoJson, param `interface=echoJson`.
 
 A jQuery call to load a json result should be:
 
@@ -14,7 +14,7 @@ A jQuery call to load a json result should be:
 
         command: "templateEditorList",
 
-        interface: 0, // Interface = 0 to don't load the HTML interface.
+        interface: echoJson, // Interface = echoJson to see result how json encoded string.
 
         }
 
@@ -50,6 +50,8 @@ if (!class_exists("commandTemplateEditorList")) {
             $data = driverTools::lsDir("etc/templates/pages/", "*.xml");
 
             // output, to the client, how json
+            
+            //TODO: Update command and example in documentation.
 
             driverCommand::run("echoJson", $data["files"]);
 
