@@ -124,6 +124,30 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `chmod`
+
+Description
+
+To change permission of command that is owned by you. To execute commands only Execution is considered.
+
+Parameters
+
+* `cmd`: Command that you need change permission.
+* `flags`: Integer with the new permissions.
+
+
+Responses
+
+* `ok`: TRUE if changed.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `delBooting`
 
 Description
@@ -872,7 +896,7 @@ Permissions
 
 Description
 
-Add a new field to a node type
+Add a new field to a node type. It need update permission over the node type.
 
 Parameters
 
@@ -959,7 +983,7 @@ Permissions
 
 Description
 
-Erase a node field
+Erase a node field. It need delete permission over the node type.
 
 Parameters
 
@@ -1087,6 +1111,9 @@ Responses
 * `creator_node_user`: Creator ID.
 * `modified`: Modification date.
 * `modifier_node_user`: Modifier ID.
+* `user_owner`: ID of owner user.
+* `group_owner`: ID of owner group.
+* `access`: Access flags. (nodesec)
 
 
 Permissions
@@ -1315,4 +1342,4 @@ Permissions
 
 
 
-Exported 67 commands by `commandHelpWikiExport` at 2015-04-09 20:18:07
+Exported 68 commands by `commandHelpWikiExport` at 2015-04-10 20:02:15
