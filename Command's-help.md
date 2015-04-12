@@ -148,6 +148,31 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `chown`
+
+Description
+
+To change owner, and/or group, of the command.
+
+Parameters
+
+* `cmd`: Command that you need change ownership.
+* `owner`: Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
+* `group`: Title or ID of the group. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
+
+
+Responses
+
+* `ok`: TRUE if changed.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `delBooting`
 
 Description
@@ -1342,4 +1367,4 @@ Permissions
 
 
 
-Exported 68 commands by `commandHelpWikiExport` at 2015-04-10 20:02:15
+Exported 69 commands by `commandHelpWikiExport` at 2015-04-12 23:49:32
