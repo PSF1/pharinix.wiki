@@ -56,13 +56,13 @@ Permissions
 
 Description
 
-Execute a serial of commands. The output of a command will be the input parameters of the next command. Allways call to captureEndAll at the end.
+Execute a serial of commands. The output of a command will be the input parameters of the next command. Always call to captureEndAll at the end.
 
 Parameters
 
-* `starter`: Array of params to merge at the start.
-* `commands`: Array of commands and default parameters. This parameters, if any, will be merged with de output of previous command, with priority to this, and pased how combined parameters. Ex, [['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ...]. If you pass how command '#clean' then batch clear the merged output.
-* `echoed`: If is empty or not define the output will out in responde, else will be pased how parameters to the command in this parameter. Ex: 'echoed' => 'echoJson' will echo to the browser a json representation of the response.
+* `starter`: Array of parameters to merge at the start.
+* `commands`: Array of commands and default parameters. This parameters, if any, will be merged with de output of previous command, with priority to this, and passed how combined parameters. Ex, [['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ...]. If you pass how command '#clean' then batch clear the merged output.
+* `echoed`: If is empty or not define the output will out in response, else will be passed how parameters to the command in this parameter. Ex: 'echoed' => 'echoJson' will echo to the browser a json representation of the response.
 
 
 Responses
@@ -217,7 +217,7 @@ Echo to browser the JSON representation of parameters, try to change the HTTP he
 
 Parameters
 
-* `some`: It can receive any ammount of parameters.
+* `some`: It can receive any amount of parameters.
 
 
 Permissions
@@ -235,7 +235,7 @@ Echo to browser the print_r() representation of parameters, try to change the HT
 
 Parameters
 
-* `some`: It can receive any ammount of parameters.
+* `some`: It can receive any amount of parameters.
 
 
 Permissions
@@ -474,7 +474,7 @@ Translate parameters to JSON string.
 
 Parameters
 
-* `some`: It can receive any ammount of parameters.
+* `some`: It can receive any amount of parameters.
 
 
 Responses
@@ -927,8 +927,8 @@ Parameters
 
 * `name`: Field name
 * `type`: Field type: longtext, bool, datetime, double, integer, string, password, htmltext, nodesec or other node type
-* `iskey`: Any other record can have some value. This funcionality is not using database implementation.
-* `len`: Field lenght if need it
+* `iskey`: Any other record can have some value. This functionality is not using database implementation.
+* `len`: Field length if need it
 * `required`: True/false Required field
 * `readonly`: True/false Not writable field
 * `locked`: True/false System field
@@ -977,6 +977,57 @@ Permissions
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `chmodNode`
+
+Description
+
+To change permission of node type or node that is owned by you.
+
+Parameters
+
+* `nodetype`: Node type that you need change permission.
+* `nid`: Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
+* `flags`: Integer with the new permissions.
+
+
+Responses
+
+* `ok`: TRUE if changed.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `chownNode`
+
+Description
+
+To change owner, and/or group, of the node types or nodes.
+
+Parameters
+
+* `nodetype`: Node type that you need change ownership or type of the node to change.
+* `nid`: Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
+* `owner`: Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
+* `group`: Title or ID of the group. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
+
+
+Responses
+
+* `ok`: TRUE if changed.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `delNode`
@@ -1093,13 +1144,13 @@ Return list of nodes from a node type. All field's names must be enclosed with '
 Parameters
 
 * `nodetype`: Node type.
-* `count`: Bool, If true then return number, in a 'ammount' field, of nodes but without node data.
+* `count`: Bool, If true then return number, in a 'amount' field, of nodes but without node data.
 * `fields`: Comma separated string list. Optional, default '*'.
 * `where`: Where condition.
 * `order`: Order by fields.
 * `group`: Group by fields.
 * `offset`: Index of first node to return. Optional, default 0.
-* `lenght`: Number of nodes to return from the offset. Optional, default 100.
+* `length`: Number of nodes to return from the offset. Optional, default 100.
 
 
 Responses
@@ -1222,6 +1273,7 @@ Parameters
 
 * `nodetype`: Node type of node to update.
 * `nid`: ID of node.
+* `any`: A parameter for each field of the type.
 
 
 Responses
@@ -1346,11 +1398,11 @@ Permissions
 
 Description
 
-Change active user without logout and login. This is the unique method to get root access, super adminitration. A user can do sudo when it have sudoers group.
+Change active user without logout and login. This is the unique method to get root access, super administration. A user can do sudo when it have sudoers group.
 
 Parameters
 
-* `user`: User email to suplant. Root is 'root@localhost'. If this parameter is empty then we exit sudo.
+* `user`: User email to supplant. Root is 'root@localhost'. If this parameter is empty then we exit sudo.
 
 
 Responses
@@ -1361,10 +1413,10 @@ Responses
 Permissions
 
 * `Owner`: root
-* `Group`: sudoers
+* `Group`: unknown
 * `Flags`: Owner: Group:Execute All:
 
 
 
 
-Exported 69 commands by `commandHelpWikiExport` at 2015-04-12 23:49:32
+Exported 71 commands by `commandHelpWikiExport` at 2015-04-18 13:12:38
