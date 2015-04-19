@@ -286,6 +286,29 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `getCommandList`
+
+Description
+
+Command's list as array filter by startby parameter.
+
+Parameters
+
+* `startby`: Filter by start of command name.
+
+
+Responses
+
+* `commands`: Result list
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `getRWUrls`
 
 Description
@@ -1413,10 +1436,10 @@ Responses
 Permissions
 
 * `Owner`: root
-* `Group`: unknown
+* `Group`: sudoers
 * `Flags`: Owner: Group:Execute All:
 
 
 
 
-Exported 71 commands by `commandHelpWikiExport` at 2015-04-18 13:12:38
+Exported 72 commands by `commandHelpWikiExport` at 2015-04-19 13:25:39
