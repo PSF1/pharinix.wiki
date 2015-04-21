@@ -721,6 +721,24 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `menuInlineToHTML`
+
+Description
+
+Transform a menu to HTML inline navigation bar
+
+Parameters
+
+* `menu`: Menu to convert.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `pageToHTML`
 
 Description
@@ -913,6 +931,28 @@ Permissions
 
 
 ## Package path 'bin/node_type/'
+
+### Command `addFieldFormat`
+
+Description
+
+Add a new field formatter.
+
+Parameters
+
+* `cmd`: Command that can format the field.
+* `type`: Basic type to format.
+* `isread`: Can format field to read only.
+* `iswrite`: Can format field to read & write.
+* `isdefault`: This formatter is the default formatter to this type.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 
 ### Command `addNode`
 
@@ -1113,6 +1153,64 @@ Permissions
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `formatFieldBool`
+
+Description
+
+Format boolean field to read or write.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `formatFieldLongtext`
+
+Description
+
+Format longtext field to read or write.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 ### Command `getNode`
@@ -1442,4 +1540,4 @@ Permissions
 
 
 
-Exported 72 commands by `commandHelpWikiExport` at 2015-04-19 13:25:39
+Exported 76 commands by `commandHelpWikiExport` at 2015-04-21 22:20:43
