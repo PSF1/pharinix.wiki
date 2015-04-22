@@ -345,6 +345,19 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `goHome`
+
+Description
+
+Redirec to browser to home.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `isUrl`
 
 Description
@@ -1448,6 +1461,24 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `getNodeTypeList`
+
+Description
+
+Return a list of node types.
+
+Responses
+
+* `types`: Array with node type names.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `isBasicNodeFieldType`
 
 Description
@@ -1627,4 +1658,4 @@ Permissions
 
 
 
-Exported 79 commands by `commandHelpWikiExport` at 2015-04-22 19:41:12
+Exported 81 commands by `commandHelpWikiExport` at 2015-04-22 20:34:52
