@@ -1184,11 +1184,98 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `formatFieldDouble`
+
+Description
+
+Format decimal field to read or write.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `formatFieldInteger`
+
+Description
+
+Format integer field to read or write.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `formatFieldLongtext`
 
 Description
 
 Format longtext field to read or write.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `formatFieldString`
+
+Description
+
+Format string field to read or write.
 
 Parameters
 
@@ -1540,4 +1627,4 @@ Permissions
 
 
 
-Exported 76 commands by `commandHelpWikiExport` at 2015-04-21 22:20:43
+Exported 79 commands by `commandHelpWikiExport` at 2015-04-22 19:41:12
