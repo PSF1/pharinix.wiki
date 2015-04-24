@@ -1197,6 +1197,35 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `formatFieldDate`
+
+Description
+
+Format datetime field to read or write how date.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `formatFieldDouble`
 
 Description
@@ -1260,6 +1289,35 @@ Permissions
 Description
 
 Format longtext field to read or write.
+
+Parameters
+
+* `fieldname`: Field name to the form control.
+* `toread`: Caller need a read form.
+* `towrite`: Caller need a write form.
+* `value`: Field value.
+* `length`: Field max length.
+* `required`: Is a required field.
+* `readonly`: Is a read only field.
+* `system`: Is a system field, it isn't allow write.
+* `multivalued`: Is a multi valued field.
+* `default`: Default value.
+* `label`: Label.
+* `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `formatFieldPassword`
+
+Description
+
+Format password field to read or write.
 
 Parameters
 
@@ -1658,4 +1716,4 @@ Permissions
 
 
 
-Exported 81 commands by `commandHelpWikiExport` at 2015-04-22 20:34:52
+Exported 83 commands by `commandHelpWikiExport` at 2015-04-24 18:06:20
