@@ -349,7 +349,7 @@ Permissions
 
 Description
 
-Redirec to browser to home.
+Redirect the browser to home.
 
 Permissions
 
@@ -1716,4 +1716,4 @@ Permissions
 
 
 
-Exported 83 commands by `commandHelpWikiExport` at 2015-04-24 18:06:20
+Exported 83 commands by `commandHelpWikiExport` at 2015-04-25 01:11:01
