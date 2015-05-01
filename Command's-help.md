@@ -10,14 +10,14 @@ Add a command, with parameters, to the boot process. This will executed with eac
 
 Parameters
 
-* `command`: Command to execute
-* `parameters`: Post string to put in the command.
-* `priority`: Priority of execution.
+* `string` / `command`: Command to execute
+* `string` / `parameters`: Post string to put in the command.
+* `integer` / `priority`: Priority of execution.
 
 
 Responses
 
-* `uid`: Unique ID to we can delete the boot command.
+* `string` / `uid`: Unique ID to we can delete the boot command.
 
 
 Permissions
@@ -35,14 +35,14 @@ Add a new URL to the rewrite list.
 
 Parameters
 
-* `url`: The new URL, relative at root. Ex. home to http://127.0.0.1/home
-* `cmd`: POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
+* `string` / `url`: The new URL, relative at root. Ex. home to http://127.0.0.1/home
+* `string` / `cmd`: POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
 
 
 Responses
 
-* `ok`: TRUE if new URL added.
-* `msg`: If FALSE contain the error message.
+* `boolean` / `ok`: TRUE if new URL added.
+* `string` / `msg`: If FALSE contain the error message.
 
 
 Permissions
@@ -60,17 +60,17 @@ Execute a serial of commands. The output of a command will be the input paramete
 
 Parameters
 
-* `starter`: Array of parameters to merge at the start.
-* `commands`: Array of commands and default parameters. This parameters, if any, will be merged with de output of previous command, with priority to this, and passed how combined parameters. Ex, [['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ...]. If you pass how command '#clean' then batch clear the merged output.
-* `echoed`: If is empty or not define the output will out in response, else will be passed how parameters to the command in this parameter. Ex: 'echoed' => 'echoJson' will echo to the browser a json representation of the response.
+* `array` / `starter`: Array of parameters to merge at the start.
+* `array` / `commands`: Array of commands and default parameters. This parameters, if any, will be merged with de output of previous command, with priority to this, and passed how combined parameters. Ex, [['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ...]. If you pass how command '#clean' then batch clear the merged output.
+* `string` / `echoed`: If is empty or not define the output will out in response, else will be passed how parameters to the command in this parameter. Ex: 'echoed' => 'echoJson' will echo to the browser a json representation of the response.
 
 
 Responses
 
-* `any`: The final response of the batch.
-* `ok`: If error is set to FALSE, else will be unset.
-* `msg`: If error is set to the error message, else will be unset. 
-* `error`: If error is set to a string with the command and her input parameters, else will be unset.
+* `args` / `any`: The final response of the batch.
+* `boolean` / `ok`: If error is set to FALSE, else will be unset.
+* `string` / `msg`: If error is set to the error message, else will be unset. 
+* `string` / `error`: If error is set to a string with the command and her input parameters, else will be unset.
 
 
 Permissions
@@ -88,7 +88,7 @@ If any, capture the actual echo buffer and return.
 
 Responses
 
-* `buffer`: The string captured.
+* `string` / `buffer`: The string captured.
 
 
 Permissions
@@ -132,13 +132,13 @@ To change permission of command that is owned by you. To execute commands only E
 
 Parameters
 
-* `cmd`: Command that you need change permission.
-* `flags`: Integer with the new permissions.
+* `string` / `cmd`: Command that you need change permission.
+* `integer` / `flags`: Integer with the new permissions.
 
 
 Responses
 
-* `ok`: TRUE if changed.
+* `boolean` / `ok`: TRUE if changed.
 
 
 Permissions
@@ -156,14 +156,14 @@ To change owner, and/or group, of the command.
 
 Parameters
 
-* `cmd`: Command that you need change ownership.
-* `owner`: Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
-* `group`: Title or ID of the group. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
+* `string` / `cmd`: Command that you need change ownership.
+* `string` / `owner`: Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
+* `string` / `group`: Title or ID of the group. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
 
 
 Responses
 
-* `ok`: TRUE if changed.
+* `boolean` / `ok`: TRUE if changed.
 
 
 Permissions
@@ -181,7 +181,7 @@ Delete a command from boot process.
 
 Parameters
 
-* `uid`: Reference ID of the boot command,
+* `string` / `uid`: Reference ID of the boot command,
 
 
 Permissions
@@ -199,7 +199,7 @@ Del URL to the rewrite list.
 
 Parameters
 
-* `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
+* `string` / `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
 
 
 Permissions
@@ -217,7 +217,7 @@ Echo to browser the JSON representation of parameters, try to change the HTTP he
 
 Parameters
 
-* `some`: It can receive any amount of parameters.
+* `args` / `some`: It can receive any amount of parameters.
 
 
 Permissions
@@ -235,7 +235,7 @@ Echo to browser the print_r() representation of parameters, try to change the HT
 
 Parameters
 
-* `some`: It can receive any amount of parameters.
+* `args` / `some`: It can receive any amount of parameters.
 
 
 Permissions
@@ -253,12 +253,12 @@ Parse a page template and return her blocks places.
 
 Parameters
 
-* `page`: XML page to parse
+* `string` / `page`: XML page to parse
 
 
 Responses
 
-* `blocks`: Array of blocks places.
+* `array` / `blocks`: Array of blocks places.
 
 
 Permissions
@@ -276,7 +276,7 @@ Command's help as array.
 
 Responses
 
-* `help`: Help grouped by bin path. array('bin/html' => array...)
+* `array` / `help`: Help grouped by bin path. array('bin/html' => array...)
 
 
 Permissions
@@ -294,12 +294,12 @@ Command's list as array filter by startby parameter.
 
 Parameters
 
-* `startby`: Filter by start of command name.
+* `string` / `startby`: Filter by start of command name.
 
 
 Responses
 
-* `commands`: Result list
+* `array` / `commands`: Result list
 
 
 Permissions
@@ -317,7 +317,7 @@ Return a complete list of URL rewrites.
 
 Responses
 
-* `list`: List of URLs
+* `array` / `list`: List of URLs
 
 
 Permissions
@@ -335,7 +335,7 @@ Return Pharinix version.
 
 Responses
 
-* `version`: Pharinix version.
+* `string` / `version`: Pharinix version.
 
 
 Permissions
@@ -366,12 +366,12 @@ Query the rewrite list and return if the url is rewrited.
 
 Parameters
 
-* `url`: The URL to test.
+* `string` / `url`: The URL to test.
 
 
 Responses
 
-* `ok`: TRUE if the URL exist.
+* `boolean` / `ok`: TRUE if the URL exist.
 
 
 Permissions
@@ -402,12 +402,12 @@ Get help about a command how array. Ex. man ('cmd' => 'man'). Get this help.
 
 Parameters
 
-* `cmd`: The command to query.
+* `string` / `cmd`: The command to query.
 
 
 Responses
 
-* `help`: The help array.
+* `array.` / `help`: The help array.
 
 
 Permissions
@@ -425,7 +425,7 @@ Return a new unique ID as string.
 
 Responses
 
-* `id`: The new unique ID string.
+* `string` / `id`: The new unique ID string.
 
 
 Permissions
@@ -456,7 +456,7 @@ Return the content of the commandDriver register.
 
 Responses
 
-* `val`: The commandDriver register array.
+* `array` / `val`: The commandDriver register array.
 
 
 Permissions
@@ -474,7 +474,7 @@ Sleep some seconds, no more that 30s.
 
 Parameters
 
-* `s`: Seconds to sleep, no more that 30.
+* `integer` / `s`: Seconds to sleep, no more that 30.
 
 
 Permissions
@@ -492,7 +492,7 @@ Change the PHP execution time limit. WARNING: Handle with care, a bad use of tim
 
 Parameters
 
-* `s`: Seconds of new execution time limit. If is upper of 7200s, or is 0, the limit is set to 7200s.
+* `integer` / `s`: Seconds of new execution time limit. If is upper of 7200s, or is 0, the limit is set to 7200s.
 
 
 Permissions
@@ -510,12 +510,12 @@ Translate parameters to JSON string.
 
 Parameters
 
-* `some`: It can receive any amount of parameters.
+* `args` / `some`: It can receive any amount of parameters.
 
 
 Responses
 
-* `json`: The json string.
+* `string` / `json`: The json string.
 
 
 Permissions
@@ -533,9 +533,9 @@ Add a new trace message
 
 Parameters
 
-* `command`: Executed command
-* `parameters`: Array of original parameters
-* `return`: Array of responses
+* `string` / `command`: Executed command
+* `array` / `parameters`: Array of original parameters
+* `array` / `return`: Array of responses
 
 
 Permissions
@@ -568,11 +568,11 @@ Add a block to a page.
 
 Parameters
 
-* `page`: Name ID of page.
-* `idcol`: Column ID where put the block.
-* `command`: Command to execute.
-* `parameters`: Parameters of command, it must be a URL encoded string.
-* `priority`: Order of blocks. Default 0, first.
+* `string` / `page`: Name ID of page.
+* `integer` / `idcol`: Column ID where put the block.
+* `string` / `command`: Command to execute.
+* `string` / `parameters`: Parameters of command, it must be a URL encoded string.
+* `integer` / `priority`: Order of blocks. Default 0, first.
 
 
 Permissions
@@ -590,12 +590,12 @@ Add a new page.
 
 Parameters
 
-* `name`: ID of page.
-* `template`: Optional, path to the XML template file.
-* `title`: Page title.
-* `description`: Page description.
-* `keys`: Page meta key words.
-* `url`: Optional page URL.
+* `string` / `name`: ID of page.
+* `string` / `template`: Optional, path to the XML template file.
+* `string` / `title`: Page title.
+* `string` / `description`: Page description.
+* `string` / `keys`: Page meta key words.
+* `string` / `url`: Optional page URL.
 
 
 Permissions
@@ -626,7 +626,7 @@ Export commands help to a GitHub Wiki file.
 
 Parameters
 
-* `path`: File path where export.
+* `string` / `path`: File path where export.
 
 
 Permissions
@@ -644,7 +644,7 @@ Del a page.
 
 Parameters
 
-* `name`: ID of page.
+* `string` / `name`: ID of page.
 
 
 Permissions
@@ -662,7 +662,7 @@ Eval, echo, a HTML+PHP code
 
 Parameters
 
-* `html`: String to evaluate.
+* `string` / `html`: String to evaluate.
 
 
 Permissions
@@ -680,7 +680,7 @@ Show a form to define the command to execute.
 
 Parameters
 
-* `post`: Post's parameters encoded as string.
+* `string` / `post`: Post's parameters encoded as string.
 
 
 Permissions
@@ -724,7 +724,7 @@ Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this 
 
 Parameters
 
-* `cmd`: The command to query.
+* `string` / `cmd`: The command to query.
 
 
 Permissions
@@ -742,7 +742,7 @@ Transform a menu to HTML inline navigation bar
 
 Parameters
 
-* `menu`: Menu to convert.
+* `string` / `menu`: Menu to convert.
 
 
 Permissions
@@ -760,7 +760,7 @@ Transform a page to HTML
 
 Parameters
 
-* `page`: Page to convert, see 'url_rewrite' in table.
+* `string` / `page`: Page to convert, see 'url_rewrite' in table.
 
 
 Permissions
@@ -830,16 +830,16 @@ Save a user template from the template editor.
 
 Parameters
 
-* `tpl`: Base 64 encoded HTML definition of the template.
-* `name`: Template name, It must be a compatible file name.
-* `title`: Template default title.
-* `head`: Base 64 encoded meta information to add to the HTML head area.
+* `string` / `tpl`: Base 64 encoded HTML definition of the template.
+* `string` / `name`: Template name, It must be a compatible file name.
+* `string` / `title`: Template default title.
+* `string` / `head`: Base 64 encoded meta information to add to the HTML head area.
 
 
 Responses
 
-* `ok`: TRUE if is ok.
-* `msg`: In case of error the error message.
+* `boolean` / `ok`: TRUE if is ok.
+* `string` / `msg`: In case of error the error message.
 
 
 Permissions
@@ -857,15 +857,15 @@ Transform a XML template to HTML, it not build blocks.
 
 Parameters
 
-* `template`: XML to convert
+* `string` / `template`: XML to convert
 
 
 Responses
 
-* `name`: Template name.
-* `title`: Default page title.
-* `head`: Head content
-* `body`: Body structure in HTML, it's parsed to template editor.
+* `string` / `name`: Template name.
+* `string` / `title`: Default page title.
+* `string` / `head`: Head content
+* `string` / `body`: Body structure in HTML, it's parsed to template editor.
 
 
 Permissions
@@ -953,11 +953,11 @@ Add a new field formatter.
 
 Parameters
 
-* `cmd`: Command that can format the field.
-* `type`: Basic type to format.
-* `isread`: Can format field to read only.
-* `iswrite`: Can format field to read & write.
-* `isdefault`: This formatter is the default formatter to this type.
+* `string` / `cmd`: Command that can format the field.
+* `string` / `type`: Basic type to format.
+* `boolean` / `isread`: Can format field to read only.
+* `boolean` / `iswrite`: Can format field to read & write.
+* `boolean` / `isdefault`: This formatter is the default formatter to this type.
 
 
 Permissions
@@ -975,15 +975,15 @@ Add a new node.
 
 Parameters
 
-* `any`: A parameter for each field of the type.
-* `nodetype`: Node type is from.
+* `args` / `any`: A parameter for each field of the type.
+* `string` / `nodetype`: Node type is from.
 
 
 Responses
 
-* `ok`: True/False node added
-* `msg`: If error, it's a message about error
-* `nid`: ID of new node
+* `boolean` / `ok`: True/False node added
+* `string` / `msg`: If error, it's a message about error
+* `integer` / `nid`: ID of new node
 
 
 Permissions
@@ -1001,24 +1001,24 @@ Add a new field to a node type. It need update permission over the node type.
 
 Parameters
 
-* `name`: Field name
-* `type`: Field type: longtext, bool, datetime, double, integer, string, password, htmltext, nodesec or other node type
-* `iskey`: Any other record can have some value. This functionality is not using database implementation.
-* `len`: Field length if need it
-* `required`: True/false Required field
-* `readonly`: True/false Not writable field
-* `locked`: True/false System field
-* `multi`: True/false multivalue field, only applicable on relations with other node types.
-* `node_type`: Node type name
-* `default`: Default value
-* `label`: Label to show
-* `help`: Help about field
+* `string` / `name`: Field name
+* `string` / `type`: Field type: longtext, bool, datetime, double, integer, string, password, htmltext, nodesec or other node type
+* `boolean` / `iskey`: Any other record can have some value. This functionality is not using database implementation.
+* `integer` / `len`: Field length if need it
+* `boolean` / `required`: True/false Required field
+* `boolean` / `readonly`: True/false Not writable field
+* `boolean` / `locked`: True/false System field
+* `boolean` / `multi`: True/false multivalue field, only applicable on relations with other node types.
+* `string` / `node_type`: Node type name
+* `string` / `default`: Default value
+* `string` / `label`: Label to show
+* `string` / `help`: Help about field
 
 
 Responses
 
-* `ok`: True/False field added
-* `msg`: If error, it's a message about error
+* `boolean` / `ok`: True/False field added
+* `string` / `msg`: If error, it's a message about error
 
 
 Permissions
@@ -1036,16 +1036,16 @@ Add a new node type, with a default string field with name 'title'.
 
 Parameters
 
-* `name`: Node type name
-* `locked`: True/false System field. Optional, default false.
-* `label_field`: Name of the field used how label to list nodes. Optional, default 'title'.
+* `string` / `name`: Node type name
+* `boolean` / `locked`: True/false System field. Optional, default false.
+* `string` / `label_field`: Name of the field used how label to list nodes. Optional, default 'title'.
 
 
 Responses
 
-* `ok`: True/False field added
-* `msg`: If error, it's a message about error
-* `nid`: ID of new node type
+* `boolean` / `ok`: True/False field added
+* `string` / `msg`: If error, it's a message about error
+* `integer` / `nid`: ID of new node type
 
 
 Permissions
@@ -1063,14 +1063,14 @@ To change permission of node type or node that is owned by you.
 
 Parameters
 
-* `nodetype`: Node type that you need change permission.
-* `nid`: Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
-* `flags`: Integer with the new permissions.
+* `string` / `nodetype`: Node type that you need change permission.
+* `integer` / `nid`: Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
+* `integer` / `flags`: Integer with the new permissions.
 
 
 Responses
 
-* `ok`: TRUE if changed.
+* `boolean` / `ok`: TRUE if changed.
 
 
 Permissions
@@ -1088,15 +1088,15 @@ To change owner, and/or group, of the node types or nodes.
 
 Parameters
 
-* `nodetype`: Node type that you need change ownership or type of the node to change.
-* `nid`: Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
-* `owner`: Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
-* `group`: Title or ID of the group. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
+* `string` / `nodetype`: Node type that you need change ownership or type of the node to change.
+* `integer` / `nid`: Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
+* `string` / `owner`: Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
+* `string` / `group`: Title or ID of the group. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
 
 
 Responses
 
-* `ok`: TRUE if changed.
+* `boolean` / `ok`: TRUE if changed.
 
 
 Permissions
@@ -1114,14 +1114,14 @@ Delete a node.
 
 Parameters
 
-* `nid`: Node ID to erase.
-* `nodetype`: Node type is from.
+* `integer` / `nid`: Node ID to erase.
+* `string` / `nodetype`: Node type is from.
 
 
 Responses
 
-* `ok`: True/False node erased
-* `msg`: If error, it's a message about error
+* `boolean` / `ok`: True/False node erased
+* `string` / `msg`: If error, it's a message about error
 
 
 Permissions
@@ -1139,8 +1139,8 @@ Erase a node field. It need delete permission over the node type.
 
 Parameters
 
-* `nodetype`: Node type name
-* `name`: Node field name to erase
+* `string` / `nodetype`: Node type name
+* `string` / `name`: Node field name to erase
 
 
 Permissions
@@ -1158,7 +1158,7 @@ Erase a node type. Note: This command alter the execution time limit and reset i
 
 Parameters
 
-* `name`: Node type to erase.
+* `string` / `name`: Node type to erase.
 
 
 Permissions
@@ -1176,18 +1176,18 @@ Format boolean field to read or write.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1205,18 +1205,18 @@ Format datetime field to read or write how date.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1234,18 +1234,47 @@ Format decimal field to read or write.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `formatFieldHtmltext`
+
+Description
+
+Format HTML text field to read or write.
+
+Parameters
+
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1263,18 +1292,18 @@ Format integer field to read or write.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1292,18 +1321,18 @@ Format longtext field to read or write.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1321,18 +1350,18 @@ Format password field to read or write.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1350,18 +1379,18 @@ Format string field to read or write.
 
 Parameters
 
-* `fieldname`: Field name to the form control.
-* `toread`: Caller need a read form.
-* `towrite`: Caller need a write form.
-* `value`: Field value.
-* `length`: Field max length.
-* `required`: Is a required field.
-* `readonly`: Is a read only field.
-* `system`: Is a system field, it isn't allow write.
-* `multivalued`: Is a multi valued field.
-* `default`: Default value.
-* `label`: Label.
-* `help`: Help to write forms.
+* `string` / `fieldname`: Field name to the form control.
+* `boolean` / `toread`: Caller need a read form.
+* `boolean` / `towrite`: Caller need a write form.
+* `string` / `value`: Field value.
+* `integer` / `length`: Field max length.
+* `boolean` / `required`: Is a required field.
+* `boolean` / `readonly`: Is a read only field.
+* `boolean` / `system`: Is a system field, it isn't allow write.
+* `boolean` / `multivalued`: Is a multi valued field.
+* `string` / `default`: Default value.
+* `string` / `label`: Label.
+* `string` / `help`: Help to write forms.
 
 
 Permissions
@@ -1379,13 +1408,13 @@ Return the node content.
 
 Parameters
 
-* `nodetype`: Node type.
-* `node`: Node ID.
+* `string` / `nodetype`: Node type.
+* `integer` / `node`: Node ID.
 
 
 Responses
 
-* `node`: Array with node content indexed by field name.
+* `array` / `node`: Array with node content indexed by field name.
 
 
 Permissions
@@ -1403,8 +1432,8 @@ Show node content in HTML.
 
 Parameters
 
-* `type`: Node type.
-* `node`: Node ID.
+* `string` / `type`: Node type.
+* `integer` / `node`: Node ID.
 
 
 Permissions
@@ -1422,19 +1451,19 @@ Return list of nodes from a node type. All field's names must be enclosed with '
 
 Parameters
 
-* `nodetype`: Node type.
-* `count`: Bool, If true then return number, in a 'amount' field, of nodes but without node data.
-* `fields`: Comma separated string list. Optional, default '*'.
-* `where`: Where condition.
-* `order`: Order by fields.
-* `group`: Group by fields.
-* `offset`: Index of first node to return. Optional, default 0.
-* `length`: Number of nodes to return from the offset. Optional, default 100.
+* `string` / `nodetype`: Node type.
+* `boolean` / `count`: Bool, If true then return number, in a 'amount' field, of nodes but without node data.
+* `string` / `fields`: Comma separated string list. Optional, default '*'.
+* `string` / `where`: Where condition.
+* `string` / `order`: Order by fields.
+* `string` / `group`: Group by fields.
+* `integer` / `offset`: Index of first node to return. Optional, default 0.
+* `integer` / `length`: Number of nodes to return from the offset. Optional, default 100.
 
 
 Responses
 
-* `rs`: Node array with the ID how index. Multivalued fields will be returned how related ID's array.
+* `array` / `rs`: Node array with the ID how index. Multivalued fields will be returned how related ID's array.
 
 
 Permissions
@@ -1452,23 +1481,23 @@ Get array definition of node type.
 
 Parameters
 
-* `nodetype`: Node type name
+* `string` / `nodetype`: Node type name
 
 
 Responses
 
-* `id`: Node type ID
-* `name`: Node type name
-* `locked`: True/false, is a system node type?
-* `label_field`: Name of field used how label to lists.
-* `fields`: Array with field's definitions. Each field is a array with this elements: 'name', 'type', 'iskey', 'len', 'required', 'readonly', 'locked', 'default', 'label', 'help', 'multi'.
-* `created`: Creation date.
-* `creator_node_user`: Creator ID.
-* `modified`: Modification date.
-* `modifier_node_user`: Modifier ID.
-* `user_owner`: ID of owner user.
-* `group_owner`: ID of owner group.
-* `access`: Access flags. (nodesec)
+* `integer` / `id`: Node type ID
+* `string` / `name`: Node type name
+* `boolean` / `locked`: True/false, is a system node type?
+* `string` / `label_field`: Name of field used how label to lists.
+* `array` / `fields`: Array with field's definitions. Each field is a array with this elements: 'name', 'type', 'iskey', 'len', 'required', 'readonly', 'locked', 'default', 'label', 'help', 'multi'.
+* `datetime` / `created`: Creation date.
+* `integer` / `creator_node_user`: Creator ID.
+* `datetime` / `modified`: Modification date.
+* `integer` / `modifier_node_user`: Modifier ID.
+* `integer` / `user_owner`: ID of owner user.
+* `integer` / `group_owner`: ID of owner group.
+* `integer` / `access`: Access flags. (nodesec)
 
 
 Permissions
@@ -1486,7 +1515,7 @@ Display definition of node type.
 
 Parameters
 
-* `nodetype`: Node type name
+* `string` / `nodetype`: Node type name
 
 
 Permissions
@@ -1504,12 +1533,12 @@ Search ID of node type by name
 
 Parameters
 
-* `name`: Node type name to search.
+* `string` / `name`: Node type name to search.
 
 
 Responses
 
-* `id`: ID of the node type. False if not found.
+* `integer` / `id`: ID of the node type. False if not found.
 
 
 Permissions
@@ -1527,7 +1556,7 @@ Return a list of node types.
 
 Responses
 
-* `types`: Array with node type names.
+* `array` / `types`: Array with node type names.
 
 
 Permissions
@@ -1545,12 +1574,12 @@ Identify a field's node type how basic type or it's a reference to another node 
 
 Parameters
 
-* `type`: The type name to test.
+* `string` / `type`: The type name to test.
 
 
 Responses
 
-* `basic`: True/False is a basic type
+* `boolean` / `basic`: True/False is a basic type
 
 
 Permissions
@@ -1568,15 +1597,15 @@ Update a node
 
 Parameters
 
-* `nodetype`: Node type of node to update.
-* `nid`: ID of node.
-* `any`: A parameter for each field of the type.
+* `string` / `nodetype`: Node type of node to update.
+* `integer` / `nid`: ID of node.
+* `args` / `any`: A parameter for each field of the type.
 
 
 Responses
 
-* `ok`: True/False node updated
-* `msg`: If error, it's a message about error
+* `boolean` / `ok`: True/False node updated
+* `string` / `msg`: If error, it's a message about error
 
 
 Permissions
@@ -1596,17 +1625,17 @@ Add a new user. All parameters are requires.
 
 Parameters
 
-* `mail`: The user mail.
-* `pass`: The password in plain text.
-* `name`: User name or nick, used how default group name too.
-* `title`: User complete name.
+* `string` / `mail`: The user mail.
+* `string` / `pass`: The password in plain text.
+* `string` / `name`: User name or nick, used how default group name too.
+* `string` / `title`: User complete name.
 
 
 Responses
 
-* `ok`: TRUE if the user is added.
-* `msg`: If ok is FALSE contains the error message.
-* `nid`: If ok is TRUE contains the new user ID.
+* `boolean` / `ok`: TRUE if the user is added.
+* `string` / `msg`: If ok is FALSE contains the error message.
+* `integer` / `nid`: If ok is TRUE contains the new user ID.
 
 
 Permissions
@@ -1624,8 +1653,8 @@ Delete a user by ID or mail.
 
 Parameters
 
-* `uid`: The user id.
-* `mail`: The user mail.
+* `integer` / `uid`: The user id.
+* `string` / `mail`: The user mail.
 
 
 Permissions
@@ -1656,7 +1685,7 @@ Return user session data. Warning! It can display sensible data.
 
 Responses
 
-* `data`: Session array
+* `array` / `data`: Session array
 
 
 Permissions
@@ -1674,14 +1703,14 @@ Start the user session.
 
 Parameters
 
-* `user`: User email to login.
-* `pass`: User password to login.
+* `string` / `user`: User email to login.
+* `string` / `pass`: User password to login.
 
 
 Responses
 
-* `ok`: TRUE if session started.
-* `id`: Session ID to use how auth_token.
+* `boolean` / `ok`: TRUE if session started.
+* `string` / `id`: Session ID to use how auth_token.
 
 
 Permissions
@@ -1699,12 +1728,12 @@ Change active user without logout and login. This is the unique method to get ro
 
 Parameters
 
-* `user`: User email to supplant. Root is 'root@localhost'. If this parameter is empty then we exit sudo.
+* `string` / `user`: User email to supplant. Root is 'root@localhost'. If this parameter is empty then we exit sudo.
 
 
 Responses
 
-* `ok`: TRUE if session started.
+* `boolean` / `ok`: TRUE if session started.
 
 
 Permissions
@@ -1716,4 +1745,4 @@ Permissions
 
 
 
-Exported 83 commands by `commandHelpWikiExport` at 2015-04-25 01:11:01
+Exported 84 commands by `commandHelpWikiExport` at 2015-05-01 03:42:13
