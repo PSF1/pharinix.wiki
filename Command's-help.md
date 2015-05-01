@@ -10,7 +10,7 @@ Add a command, with parameters, to the boot process. This will executed with eac
 
 Parameters
 
-* `string` / `command`: Command to execute
+* `string` / `cmd`: Command to execute
 * `string` / `parameters`: Post string to put in the command.
 * `integer` / `priority`: Priority of execution.
 
@@ -672,6 +672,19 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `execForm`
+
+Description
+
+Show a form to execute a command.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `executeCommandOnline`
 
 Description
@@ -682,6 +695,19 @@ Parameters
 
 * `string` / `post`: Post's parameters encoded as string.
 
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `getBaseJS`
+
+Description
+
+Echo base javascript assets with a content-type header of application/javascript.
 
 Permissions
 
@@ -1745,4 +1771,4 @@ Permissions
 
 
 
-Exported 84 commands by `commandHelpWikiExport` at 2015-05-01 03:42:13
+Exported 86 commands by `commandHelpWikiExport` at 2015-05-01 20:15:39
