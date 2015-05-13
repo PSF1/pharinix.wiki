@@ -27,31 +27,6 @@ Permissions
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
-### Command `addUrl`
-
-Description
-
-Add a new URL to the rewrite list.
-
-Parameters
-
-* `string` / `url`: The new URL, relative at root. Ex. home to http://127.0.0.1/home
-* `string` / `cmd`: POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
-
-
-Responses
-
-* `boolean` / `ok`: TRUE if new URL added.
-* `string` / `msg`: If FALSE contain the error message.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
 ### Command `batch`
 
 Description
@@ -191,24 +166,6 @@ Permissions
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
-### Command `delUrl`
-
-Description
-
-Del URL to the rewrite list.
-
-Parameters
-
-* `string` / `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
 ### Command `echoJson`
 
 Description
@@ -309,24 +266,6 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
-### Command `getRWUrls`
-
-Description
-
-Return a complete list of URL rewrites.
-
-Responses
-
-* `array` / `list`: List of URLs
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
 ### Command `getVersion`
 
 Description
@@ -350,29 +289,6 @@ Permissions
 Description
 
 Redirect the browser to home.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `isUrl`
-
-Description
-
-Query the rewrite list and return if the url is rewrited.
-
-Parameters
-
-* `string` / `url`: The URL to test.
-
-
-Responses
-
-* `boolean` / `ok`: TRUE if the URL exist.
-
 
 Permissions
 
@@ -1769,6 +1685,92 @@ Permissions
 * `Flags`: Owner: Group:Execute All:
 
 
+## Package path 'bin/router/'
+
+### Command `addUrl`
+
+Description
+
+Add a new URL to the rewrite list.
+
+Parameters
+
+* `string` / `url`: The new URL, relative at root. Ex. home to http://127.0.0.1/home
+* `string` / `cmd`: POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
 
 
-Exported 86 commands by `commandHelpWikiExport` at 2015-05-01 20:15:39
+Responses
+
+* `boolean` / `ok`: TRUE if new URL added.
+* `string` / `msg`: If FALSE contain the error message.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `delUrl`
+
+Description
+
+Del URL to the rewrite list.
+
+Parameters
+
+* `string` / `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `getRWUrls`
+
+Description
+
+Return a complete list of URL rewrites.
+
+Responses
+
+* `array` / `list`: List of URLs
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `isUrl`
+
+Description
+
+Query the rewrite list and return if the url is rewrited.
+
+Parameters
+
+* `string` / `url`: The URL to test.
+
+
+Responses
+
+* `boolean` / `ok`: TRUE if the URL exist.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+
+
+Exported 86 commands by `commandHelpWikiExport` at 2015-05-13 23:06:33
