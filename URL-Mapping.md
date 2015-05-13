@@ -5,6 +5,7 @@ The Pharinix URL router translate the URI query of user to command and parameter
 ## Static routing
 
 User query: <http://inicial.cloudapp.net/node/type/notes>
+
 Defined route: node/type/notes => command=pageToHTML&page=node_type_notes
 
 Pharinix add $_POST["command"] and $_POST["page"] parameters.
@@ -13,7 +14,9 @@ Pharinix add $_POST["command"] and $_POST["page"] parameters.
 
 Defined route: node/$type/$id/json => command=getNode&nodetype=$type&node=$id&interface=echoJson
 
+
 User query 1: <http://inicial.cloudapp.net/node/notes/3/json>
+
 User query 2: <http://inicial.cloudapp.net/node/user/1/json>
 
 In each user query Pharinix search the best map and try to apply it. With de user query 1 it add the next parameters:
