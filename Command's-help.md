@@ -266,6 +266,24 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `getRegisteredHooks`
+
+Description
+
+Get info about registered hook handlers.
+
+Responses
+
+* `array` / `hooks`: Hooks list.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `getVersion`
 
 Description
@@ -1771,6 +1789,268 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+## Package path 'bin/cfg/'
+
+### Command `cfgAddComment`
+
+Description
+
+Add a comment to configuration.
+
+Parameters
+
+* `string` / `section`: Section.
+* `string` / `comment`: Configuration comment.
 
 
-Exported 86 commands by `commandHelpWikiExport` at 2015-05-13 23:06:33
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgAddPath`
+
+Description
+
+Return commands path.
+
+Parameters
+
+* `string` / `path`: New path to add.
+
+
+Responses
+
+* `Path`: Value of commands path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgAddSection`
+
+Description
+
+Add a new section to configuration.
+
+Parameters
+
+* `string` / `section`: Section name, it must be "[name]".
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgDelComment`
+
+Description
+
+Del a comment to configuration.
+
+Parameters
+
+* `string` / `section`: Section.
+* `string` / `comment`: Configuration comment to delete.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgDelKey`
+
+Description
+
+Del a key/value of configuration.
+
+Parameters
+
+* `string` / `section`: Section.
+* `string` / `key`: Configuration key to delete.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgDelPath`
+
+Description
+
+Delete a commands path.
+
+Parameters
+
+* `string` / `path`: Path to erase.
+
+
+Responses
+
+* `Path`: Value of commands path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgDelSection`
+
+Description
+
+Del a section of configuration, and all her content.
+
+Parameters
+
+* `string` / `section`: Section.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgGetConfigPath`
+
+Description
+
+Return configuration file path.
+
+Responses
+
+* `string` / `path`: Configuration file path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgGetKeys`
+
+Description
+
+Return a list of keys in a section in configuration.
+
+Parameters
+
+* `string` / `section`: Section to list.
+
+
+Responses
+
+* `array` / `keys`: Array of section names.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgGetPath`
+
+Description
+
+Return commands path.
+
+Responses
+
+* `Path`: Value of commands path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgGetSections`
+
+Description
+
+Return a list of sections in configuration.
+
+Responses
+
+* `string` / `sections`: Array of section names.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgGetValue`
+
+Description
+
+Return value of a configuration.
+
+Parameters
+
+* `string` / `section`: Section to list.
+* `string` / `key`: Key to read.
+
+
+Responses
+
+* `string` / `value`: Value of configuration.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `cfgSetValue`
+
+Description
+
+Set, or add, a value of configuration.
+
+Parameters
+
+* `string` / `section`: Section to list.
+* `string` / `key`: Configuration key.
+* `string` / `value`: Value to write.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+
+
+Exported 100 commands by `commandHelpWikiExport` at 2015-07-01 19:00:26

@@ -80,4 +80,12 @@ return new commandTemplateEditorList();
 
 So easy, no? :D
 
-The related call only need a call to index, a few of structural loads, and the command itself.
+The related call only need execute index.php, a few of structural loads, and the command itself.
+
+### Hooks
+
+All commands have two hooks, before and after the execution. For example, to `nothing` command we have `beforenothingHook` and `afternothingHook`.
+
+Hooks list:
+
+driverCommandGetAlertHook
