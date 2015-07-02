@@ -28,6 +28,8 @@ return new commandNothing();
 
 When Pharinix call driverCommand::run('nothing', ...), for example, it search the file 'nothing.php' in each path, load the file, and execute commandNothing::run($params). See <https://github.com/PSF1/pharinix/wiki/Database-information>
 
+While in Linux commands names are case insensitive, in Windows aren't. When Pharinix find a file of a command stop search more, by that, if two commands have the some name in two diferents path it only run one of them.
+
 //TODO: Describe access control over commands.
 
 If the user search help, how described at top of this text, Pharinix call commandNothing::getHelp.

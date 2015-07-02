@@ -1,9 +1,3 @@
-* Table `bin-path`
-
-List of paths of command's groups. Pharinix search command in this paths.
-
-While in Linux commands names are case insensitive, in Windows aren't. When Pharinix find a file of a command stop search more, by that, if two commands have the some name in two diferents path it only run one of them.
-
 * Table `node_type`
 
 Node types definitions. Only contains name of type and some log information. Fields named created, creator_node_user, modifier and modifier_node_user contains creation and modification dates and ID of the future user node_type.

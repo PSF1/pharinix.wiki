@@ -6,9 +6,9 @@
 * Improve execForm command
 
 ### Waiting completion of other tasks: 
-* A model of data type formatters to show node's forms or display content.
 
 ### Pedro working on:
+* A model of data type formatters to show node's forms or display content.
 * Change page to block relation to allow that block are independent of pages, and blocks can be reused.
 * Create some way to put URL variables into blocks.
 
