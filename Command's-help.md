@@ -382,6 +382,33 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `queryDB`
+
+Description
+
+Do a direct query to a data base. IMPORTANT: This command is so dangerous !! Protect it with restrictive permissions, only root must execute it.
+
+Parameters
+
+* `string` / `host`: DB host name.
+* `string` / `name`: Database name.
+* `string` / `user`: Username.
+* `string` / `pass`: Password.
+* `string` / `sql`: Query.
+
+
+Responses
+
+* `array` / `recordset`: Array with results.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `registerDebug`
 
 Description
@@ -2053,4 +2080,4 @@ Permissions
 
 
 
-Exported 100 commands by `commandHelpWikiExport` at 2015-07-03 00:13:20
+Exported 101 commands by `commandHelpWikiExport` at 2015-07-12 00:23:11
