@@ -519,417 +519,6 @@ Permissions
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
-## Package path 'bin/html/'
-
-### Command `addBlockToPage`
-
-Description
-
-Add a block to a page.
-
-Parameters
-
-* `string` / `page`: Name ID of page.
-* `integer` / `idcol`: Column ID where put the block.
-* `string` / `command`: Command to execute.
-* `string` / `parameters`: Parameters of command, it must be a URL encoded string.
-* `integer` / `priority`: Order of blocks. Default 0, first.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `addPage`
-
-Description
-
-Add a new page.
-
-Parameters
-
-* `string` / `name`: ID of page.
-* `string` / `template`: Optional, path to the XML template file.
-* `string` / `title`: Page title.
-* `string` / `description`: Page description.
-* `string` / `keys`: Page meta key words.
-* `string` / `url`: Optional page URL.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `commandHelp`
-
-Description
-
-Display commands help.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `commandHelpWikiExport`
-
-Description
-
-Export commands help to a GitHub Wiki file.
-
-Parameters
-
-* `string` / `path`: File path where export.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `delPage`
-
-Description
-
-Del a page.
-
-Parameters
-
-* `string` / `name`: ID of page.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `echoHTML`
-
-Description
-
-Eval, echo, a HTML+PHP code
-
-Parameters
-
-* `string` / `html`: String to evaluate.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `execForm`
-
-Description
-
-Show a form to execute a command.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `executeCommandOnline`
-
-Description
-
-Show a form to define the command to execute.
-
-Parameters
-
-* `string` / `post`: Post's parameters encoded as string.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `getBaseJS`
-
-Description
-
-Echo base javascript assets with a content-type header of application/javascript.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `iconsList`
-
-Description
-
-Display reference icon's list.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `manHelpOnline`
-
-Description
-
-Show a form to get help about a command.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `manHTML`
-
-Description
-
-Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
-
-Parameters
-
-* `string` / `cmd`: The command to query.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `menuInlineToHTML`
-
-Description
-
-Transform a menu to HTML inline navigation bar
-
-Parameters
-
-* `string` / `menu`: Menu to convert.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `pageToHTML`
-
-Description
-
-Transform a page to HTML
-
-Parameters
-
-* `string` / `page`: Page to convert, see 'url_rewrite' in table.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `phpInfo`
-
-Description
-
-Display phpInfo() response.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `rewriteBasicList`
-
-Description
-
-Echo a list of URLs in the system.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `templateEditor`
-
-Description
-
-Show template grid editor.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `templateEditorList`
-
-Description
-
-Echo a json list of templates. ['default', ...]}
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `templateEditorSave`
-
-Description
-
-Save a user template from the template editor.
-
-Parameters
-
-* `string` / `tpl`: Base 64 encoded HTML definition of the template.
-* `string` / `name`: Template name, It must be a compatible file name.
-* `string` / `title`: Template default title.
-* `string` / `head`: Base 64 encoded meta information to add to the HTML head area.
-
-
-Responses
-
-* `boolean` / `ok`: TRUE if is ok.
-* `string` / `msg`: In case of error the error message.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `templateToArray`
-
-Description
-
-Transform a XML template to HTML, it not build blocks.
-
-Parameters
-
-* `string` / `template`: XML to convert
-
-
-Responses
-
-* `string` / `name`: Template name.
-* `string` / `title`: Default page title.
-* `string` / `head`: Head content
-* `string` / `body`: Body structure in HTML, it's parsed to template editor.
-
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `textUrlEncoder`
-
-Description
-
-Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons <a href="http://creativecommons.org/licenses/by-sa/2.0/" rel="license">Attribution-ShareAlike 2.0</a> License by <a href="http://meyerweb.com/eric/tools/dencoder/" target="_blank">Eric Meyer</a>.
-</p>
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `traceToHTML`
-
-Description
-
-Print trace information in HTML format
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-### Command `usageToHTML`
-
-Description
-
-Print resource consume in HTML format
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
-
-
-## Package path 'usr/bootstrap-form-builder/bin/'
-
-### Command `blockFB`
-
-Description
-
-Echo a form builder block.
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
-### Command `blockLogin`
-
-Description
-
-Show a example login form
-
-Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-
 ## Package path 'bin/node_type/'
 
 ### Command `addFieldFormat`
@@ -1602,6 +1191,92 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+## Package path 'bin/router/'
+
+### Command `addUrl`
+
+Description
+
+Add a new URL to the rewrite list.
+
+Parameters
+
+* `string` / `url`: The new URL, relative at root. Ex. home to http://127.0.0.1/home
+* `string` / `cmd`: POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
+
+
+Responses
+
+* `boolean` / `ok`: TRUE if new URL added.
+* `string` / `msg`: If FALSE contain the error message.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `delUrl`
+
+Description
+
+Del URL to the rewrite list.
+
+Parameters
+
+* `string` / `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `getRWUrls`
+
+Description
+
+Return a complete list of URL rewrites.
+
+Responses
+
+* `array` / `list`: List of URLs
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `isUrl`
+
+Description
+
+Query the rewrite list and return if the url is rewrited.
+
+Parameters
+
+* `string` / `url`: The URL to test.
+
+
+Responses
+
+* `boolean` / `ok`: TRUE if the URL exist.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ## Package path 'bin/user/'
 
 ### Command `addUser`
@@ -1730,24 +1405,21 @@ Permissions
 * `Flags`: Owner: Group:Execute All:
 
 
-## Package path 'bin/router/'
+## Package path 'bin/html/'
 
-### Command `addUrl`
+### Command `addBlockToPage`
 
 Description
 
-Add a new URL to the rewrite list.
+Add a block to a page.
 
 Parameters
 
-* `string` / `url`: The new URL, relative at root. Ex. home to http://127.0.0.1/home
-* `string` / `cmd`: POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
-
-
-Responses
-
-* `boolean` / `ok`: TRUE if new URL added.
-* `string` / `msg`: If FALSE contain the error message.
+* `string` / `page`: Name ID of page.
+* `integer` / `idcol`: Column ID where put the block.
+* `string` / `command`: Command to execute.
+* `string` / `parameters`: Parameters of command, it must be a URL encoded string.
+* `integer` / `priority`: Order of blocks. Default 0, first.
 
 
 Permissions
@@ -1757,15 +1429,20 @@ Permissions
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
-### Command `delUrl`
+### Command `addPage`
 
 Description
 
-Del URL to the rewrite list.
+Add a new page.
 
 Parameters
 
-* `string` / `url`: The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
+* `string` / `name`: ID of page.
+* `string` / `template`: Optional, path to the XML template file.
+* `string` / `title`: Page title.
+* `string` / `description`: Page description.
+* `string` / `keys`: Page meta key words.
+* `string` / `url`: Optional page URL.
 
 
 Permissions
@@ -1775,16 +1452,11 @@ Permissions
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
-### Command `getRWUrls`
+### Command `commandHelp`
 
 Description
 
-Return a complete list of URL rewrites.
-
-Responses
-
-* `array` / `list`: List of URLs
-
+Display commands help.
 
 Permissions
 
@@ -1793,20 +1465,15 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
-### Command `isUrl`
+### Command `commandHelpWikiExport`
 
 Description
 
-Query the rewrite list and return if the url is rewrited.
+Export commands help to a GitHub Wiki file.
 
 Parameters
 
-* `string` / `url`: The URL to test.
-
-
-Responses
-
-* `boolean` / `ok`: TRUE if the URL exist.
+* `string` / `path`: File path where export.
 
 
 Permissions
@@ -1814,6 +1481,311 @@ Permissions
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
+
+
+### Command `delPage`
+
+Description
+
+Del a page.
+
+Parameters
+
+* `string` / `name`: ID of page.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `echoHTML`
+
+Description
+
+Eval, echo, a HTML+PHP code
+
+Parameters
+
+* `string` / `html`: String to evaluate.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `execForm`
+
+Description
+
+Show a form to execute a command.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `executeCommandOnline`
+
+Description
+
+Show a form to define the command to execute.
+
+Parameters
+
+* `string` / `post`: Post's parameters encoded as string.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `getBaseJS`
+
+Description
+
+Echo base javascript assets with a content-type header of application/javascript.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `iconsList`
+
+Description
+
+Display reference icon's list.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `manHelpOnline`
+
+Description
+
+Show a form to get help about a command.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `manHTML`
+
+Description
+
+Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
+
+Parameters
+
+* `string` / `cmd`: The command to query.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `menuInlineToHTML`
+
+Description
+
+Transform a menu to HTML inline navigation bar
+
+Parameters
+
+* `string` / `menu`: Menu to convert.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `pageToHTML`
+
+Description
+
+Transform a page to HTML
+
+Parameters
+
+* `string` / `page`: Page to convert, see 'url_rewrite' in table.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `phpInfo`
+
+Description
+
+Display phpInfo() response.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `rewriteBasicList`
+
+Description
+
+Echo a list of URLs in the system.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `templateEditor`
+
+Description
+
+Show template grid editor.
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `templateEditorList`
+
+Description
+
+Echo a json list of templates. ['default', ...]}
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `templateEditorSave`
+
+Description
+
+Save a user template from the template editor.
+
+Parameters
+
+* `string` / `tpl`: Base 64 encoded HTML definition of the template.
+* `string` / `name`: Template name, It must be a compatible file name.
+* `string` / `title`: Template default title.
+* `string` / `head`: Base 64 encoded meta information to add to the HTML head area.
+
+
+Responses
+
+* `boolean` / `ok`: TRUE if is ok.
+* `string` / `msg`: In case of error the error message.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `templateToArray`
+
+Description
+
+Transform a XML template to HTML, it not build blocks.
+
+Parameters
+
+* `string` / `template`: XML to convert
+
+
+Responses
+
+* `string` / `name`: Template name.
+* `string` / `title`: Default page title.
+* `string` / `head`: Head content
+* `string` / `body`: Body structure in HTML, it's parsed to template editor.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `textUrlEncoder`
+
+Description
+
+Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons <a href="http://creativecommons.org/licenses/by-sa/2.0/" rel="license">Attribution-ShareAlike 2.0</a> License by <a href="http://meyerweb.com/eric/tools/dencoder/" target="_blank">Eric Meyer</a>.
+</p>
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `traceToHTML`
+
+Description
+
+Print trace information in HTML format
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `usageToHTML`
+
+Description
+
+Print resource consume in HTML format
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ## Package path 'bin/cfg/'
@@ -2080,4 +2052,4 @@ Permissions
 
 
 
-Exported 101 commands by `commandHelpWikiExport` at 2015-07-12 00:23:11
+Exported 99 commands by `commandHelpWikiExport` at 2015-07-12 15:55:02
