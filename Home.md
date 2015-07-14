@@ -1,10 +1,10 @@
 # Welcome to the pharinix wiki!
 
-Pharinix is a CMS Web with restFul capacities and minimal footprint. Her default interface it's HTML but with only one parameter can expose her API in Text, JSON, XML, or any other content type that you need.
+Pharinix is a light weight framework with many interesting features. Data model with unix like security, configurable it self, URL rewrite and mapping, etc... it's the perfect backend to your application.
 
 This is a alpha version and it must grow, if you like and you have a bit of time in the week, we will be happy to see your contributions.
 
-The background concept it's the use of minimalist commands, bits of code, that we can reuse easy with minimal footprint in resources. The source code have some comments, I recommed read it.
+The background concept it's the use of minimalist commands, bits of code, that we can reuse easy with minimal footprint in resources. The source code have some comments, I recommend read it.
 
 Pharinix development home page:
 ![](https://raw.githubusercontent.com/PSF1/pharinix/master/files/example_home.jpg)
