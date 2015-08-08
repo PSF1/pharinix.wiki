@@ -328,6 +328,29 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `localSQLExec`
+
+Description
+
+Do a direct query to the local data base. IMPORTANT: This command is so dangerous !! Protect it with restrictive permissions, only root must execute it.
+
+Parameters
+
+* `string` / `sql`: Query.
+
+
+Responses
+
+* `array` / `recordset`: Array with results.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `man`
 
 Description
@@ -349,6 +372,74 @@ Permissions
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
+
+
+### Command `modInstall`
+
+Description
+
+Install a module.
+
+Parameters
+
+* `string` / `path`: Optional path where install the module, relative to Pharinix root path. If not defined the default path is 'usr/'
+* `string` / `zip`: Path to the ZIP file with the new module.
+
+
+Responses
+
+* `booelan` / `ok`: TRUE if the installation is OK.
+* `string` / `msg`: If install error this contains the error message.
+* `string` / `path`: If install ok contains the install path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `modInstalled`
+
+Description
+
+List installed modules. Only root cat read the list from the database.
+
+Responses
+
+* `array` / `modules`: List of modules.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `modUninstall`
+
+Description
+
+Remove a module.
+
+Parameters
+
+* `string` / `name`: Slugname of the module to uninstall.
+
+
+Responses
+
+* `booelan` / `ok`: TRUE if the uninstallation is OK.
+* `string` / `msg`: If uninstall error this contains the error message.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
 ### Command `newID`
@@ -1813,7 +1904,7 @@ Permissions
 
 Description
 
-Return commands path.
+Add a new command path.
 
 Parameters
 
@@ -2052,4 +2143,4 @@ Permissions
 
 
 
-Exported 99 commands by `commandHelpWikiExport` at 2015-07-14 20:10:34
+Exported 103 commands by `commandHelpWikiExport` at 2015-08-09 01:38:38
