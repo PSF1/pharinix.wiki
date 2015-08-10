@@ -148,6 +148,31 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `curlGetFile`
+
+Description
+
+Download a remote file from a HTTP or HTTPS URL. (Requires cURL installed in PHP.)
+
+Parameters
+
+* `string` / `url`: URL of the file to download.
+
+
+Responses
+
+* `booelan` / `ok`: TRUE if the download is OK.
+* `string` / `msg`: If download error this contains the error message.
+* `file`: If download ok, contains the downloaded file path. Please remove the temporal file when finish with it.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
 ### Command `delBooting`
 
 Description
@@ -374,6 +399,29 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `modGetPath`
+
+Description
+
+Get the instalation path of a module.
+
+Parameters
+
+* `string` / `name`: Module name.
+
+
+Responses
+
+* `string` / `path`: Module path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `modInstall`
 
 Description
@@ -404,11 +452,37 @@ Permissions
 
 Description
 
-List installed modules. Only root cat read the list from the database.
+List installed modules. Only root can read the list from the database.
 
 Responses
 
 * `array` / `modules`: List of modules.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `modInstallFromGitHub`
+
+Description
+
+Install a module from GitHub project, it can be from master ZIP or tag release ZIP file. (Requires cURL.)
+
+Parameters
+
+* `string` / `path`: Optional path where install the module, relative to Pharinix root path. If not defined the default path is 'usr/'
+* `string` / `url`: URL of the module's GitHub ZIP file.
+
+
+Responses
+
+* `booelan` / `ok`: TRUE if the installation is OK.
+* `string` / `msg`: If install error this contains the error message.
+* `string` / `path`: If install ok contains the install path.
 
 
 Permissions
@@ -2143,4 +2217,4 @@ Permissions
 
 
 
-Exported 103 commands by `commandHelpWikiExport` at 2015-08-09 01:38:38
+Exported 106 commands by `commandHelpWikiExport` at 2015-08-10 20:20:47
