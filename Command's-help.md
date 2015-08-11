@@ -470,7 +470,7 @@ Permissions
 
 Description
 
-Install a module from GitHub project, it can be from master ZIP or tag release ZIP file. (Requires cURL.)
+Install a module from GitHub project, it must be from a tag release ZIP file. (Requires cURL.)
 
 Parameters
 
@@ -2217,4 +2217,4 @@ Permissions
 
 
 
-Exported 106 commands by `commandHelpWikiExport` at 2015-08-10 20:20:47
+Exported 106 commands by `commandHelpWikiExport` at 2015-08-11 16:36:01
