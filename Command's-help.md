@@ -181,7 +181,7 @@ Delete a command from boot process.
 
 Parameters
 
-* `string` / `uid`: Reference ID of the boot command,
+* `string` / `uid`: Reference ID of the boot command.
 
 
 Permissions
@@ -413,6 +413,29 @@ Parameters
 Responses
 
 * `string` / `path`: Module path.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+### Command `modGetVersion`
+
+Description
+
+Get the version of a module.
+
+Parameters
+
+* `string` / `name`: Module name.
+
+
+Responses
+
+* `string` / `ver`: Module version.
 
 
 Permissions
@@ -1522,6 +1545,30 @@ Permissions
 * `Flags`: Owner: Group: All:Execute
 
 
+### Command `setMyLang`
+
+Description
+
+Set the session languaje.
+
+Parameters
+
+* `string` / `lang`: The languaje code, if is '' then set the client default languajes.
+
+
+Responses
+
+* `boolean` / `ok`: TRUE if ok.
+* `array` / `lang`: The session languaje set.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
 ### Command `startSession`
 
 Description
@@ -1798,7 +1845,7 @@ Transform a page to HTML
 
 Parameters
 
-* `string` / `page`: Page to convert, see 'url_rewrite' in table.
+* `string` / `page`: Page to convert, see 'url_rewrite' table.
 
 
 Permissions
@@ -1917,8 +1964,7 @@ Permissions
 
 Description
 
-Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons <a href="http://creativecommons.org/licenses/by-sa/2.0/" rel="license">Attribution-ShareAlike 2.0</a> License by <a href="http://meyerweb.com/eric/tools/dencoder/" target="_blank">Eric Meyer</a>.
-</p>
+Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons Attribution-ShareAlike 2.0 License, http://creativecommons.org/licenses/by-sa/2.0/, by Eric Meyer, http://meyerweb.com/eric/tools/dencoder/.
 
 Permissions
 
@@ -2215,6 +2261,162 @@ Permissions
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 
+## Package path 'bin/gettext/'
+
+### Command `gettextCoreExtract`
+
+Description
+
+Scan Pharinix to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP and JS files.
+
+Parameters
+
+* `string` / `language`: Language code of the file.
+* `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
+* `string` / `lastTranslator`: Last translator name and mail.
+* `string` / `languageTeam`: Languaje team.
 
 
-Exported 106 commands by `commandHelpWikiExport` at 2015-08-11 16:36:01
+Responses
+
+* `array` / `info`: Information about each folder scan.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextExtract`
+
+Description
+
+Scan a folder to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP and JS files.
+
+Parameters
+
+* `string` / `path`: Root file path to scan, relative to Pharinix root folder.
+* `string` / `language`: Language code of the file.
+* `string` / `projectIdVersion`: Translated software version.
+* `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
+* `string` / `lastTranslator`: Last translator name and mail.
+* `string` / `languageTeam`: Languaje team.
+* `string` / `po`: PO file where write results.
+
+
+Responses
+
+* `string` / `previous`: Number of items before scan.
+* `string` / `items`: Number of items after scan.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextGetCoreTranslation`
+
+Description
+
+Return all Pharinix translation items.
+
+Parameters
+
+* `string` / `languaje`: Language code.
+
+
+Responses
+
+* `string` / `items`: List of items translated.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextGetTranslation`
+
+Description
+
+Return all translation items.
+
+Parameters
+
+* `string` / `po`: PO file to read.
+
+
+Responses
+
+* `string` / `items`: List of items translated.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextModExtract`
+
+Description
+
+Scan a module to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP and JS files.
+
+Parameters
+
+* `string` / `slugname`: Module slug name.
+* `string` / `language`: Language code of the file.
+* `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
+* `string` / `lastTranslator`: Last translator name and mail.
+* `string` / `languageTeam`: Languaje team.
+
+
+Responses
+
+* `array` / `info`: Information about each folder scan.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextSetCoreTranslation`
+
+Description
+
+Save a translation and compile in a MO file.
+
+Parameters
+
+* `string` / `languaje`: Language code.
+* `string` / `original`: Orinignal, english, text.
+* `string` / `translation`: Tranlated text.
+
+
+Responses
+
+* `boolean` / `ok`: TRUE if ok.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+
+
+Exported 114 commands by `commandHelpWikiExport` at 2015-08-19 23:14:42
