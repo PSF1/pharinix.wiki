@@ -1549,17 +1549,17 @@ Permissions
 
 Description
 
-Set the session languaje.
+Set the session language.
 
 Parameters
 
-* `string` / `lang`: The languaje code, if is '' then set the client default languajes.
+* `string` / `lang`: The language code, if is '' then set the client default languages.
 
 
 Responses
 
 * `boolean` / `ok`: TRUE if ok.
-* `array` / `lang`: The session languaje set.
+* `array` / `lang`: The session language set.
 
 
 Permissions
@@ -2274,7 +2274,7 @@ Parameters
 * `string` / `language`: Language code of the file.
 * `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
 * `string` / `lastTranslator`: Last translator name and mail.
-* `string` / `languageTeam`: Languaje team.
+* `string` / `languageTeam`: Language team.
 
 
 Responses
@@ -2302,7 +2302,7 @@ Parameters
 * `string` / `projectIdVersion`: Translated software version.
 * `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
 * `string` / `lastTranslator`: Last translator name and mail.
-* `string` / `languageTeam`: Languaje team.
+* `string` / `languageTeam`: Language team.
 * `string` / `po`: PO file where write results.
 
 
@@ -2327,7 +2327,7 @@ Return all Pharinix translation items.
 
 Parameters
 
-* `string` / `languaje`: Language code.
+* `string` / `language`: Language code.
 
 
 Responses
@@ -2377,12 +2377,70 @@ Parameters
 * `string` / `language`: Language code of the file.
 * `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
 * `string` / `lastTranslator`: Last translator name and mail.
-* `string` / `languageTeam`: Languaje team.
+* `string` / `languageTeam`: Language team.
 
 
 Responses
 
 * `array` / `info`: Information about each folder scan.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextModNodeTypeExtract`
+
+Description
+
+Scan the module's node types to find text in labels and help literals. This use the meta.json file to select node types to explore.
+
+Parameters
+
+* `string` / `slugname`: Module to explore.
+* `string` / `language`: Language code of the file.
+* `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
+* `string` / `lastTranslator`: Last translator name and mail.
+* `string` / `languageTeam`: Language team.
+
+
+Responses
+
+* `string` / `previous`: Number of items before scan.
+* `string` / `items`: Number of items after scan.
+
+
+Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+### Command `gettextNodeTypeExtract`
+
+Description
+
+Scan a node type to find text in labels and help literals.
+
+Parameters
+
+* `string` / `nodetype`: Node type to explore.
+* `string` / `language`: Language code of the file.
+* `string` / `projectIdVersion`: Translated software version.
+* `string` / `reportMsgidBugsTo`: Contact information to report translation bugs.
+* `string` / `lastTranslator`: Last translator name and mail.
+* `string` / `languageTeam`: Language team.
+* `string` / `po`: PO file where write results.
+
+
+Responses
+
+* `string` / `previous`: Number of items before scan.
+* `string` / `items`: Number of items after scan.
 
 
 Permissions
@@ -2400,7 +2458,7 @@ Save a translation and compile in a MO file.
 
 Parameters
 
-* `string` / `languaje`: Language code.
+* `string` / `language`: Language code.
 * `string` / `original`: Orinignal, english, text.
 * `string` / `translation`: Tranlated text.
 
@@ -2419,4 +2477,4 @@ Permissions
 
 
 
-Exported 114 commands by `commandHelpWikiExport` at 2015-08-19 23:14:42
+Exported 116 commands by `commandHelpWikiExport` at 2015-08-22 01:51:52
