@@ -9,7 +9,7 @@
 Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
 
-It add 118 command(s):
+It add 119 command(s):
 
 ### addBlockToPage
 
@@ -2012,53 +2012,17 @@ Print resource consume in HTML format
 * `Group`: root
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
-## Module 'phpSysInfo v 3.2.2'
+### whereis
 
-###### Licence: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
-
-###### phpsysinfo version 1.0, Copyright (c), 1999-2008, Uriah Welcome (precision@users.sf.net), Copyright (c), 1999-2009, Michael Cramer (bigmichi1@users.sf.net), Copyright (c), 2007-2008, Audun Larsen (xqus@users.sf.net), Copyright (c), 2007-2015, Erkan Valentin, Copyright (c), 2009-2015, Mieczyslaw Nalewaj (namiltd@users.sf.net), Copyright (c), 2010-2012, Damien Roth (iysaak@users.sf.net), Pharinix mod Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
-
-phpSysInfo: a customizable PHP script that displays information about your system nicely.  [See more information.](https://github.com/PSF1/pharinix_mod_phpsysinfo "See more information.")
-
-
-It add 3 command(s):
-
-### psiBlock
-
-Display server information how HTML.
-
-#### Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-### psiGetIcon
-
-Download a system icon.
+Get path where a command is.
 
 #### Parameters
 
-* `string` / `file` : PNG system icon to download.
-
-#### Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner: Group: All:Execute
-
-### psiInfo
-
-Retrieve system information. If phpSysInfo get on error then return a array in 'errors'.
-
-#### Parameters
-
-* `string` / `plugin` : Plugin to use. See 'usr/phpsysinfo/drivers/phpsysinfo.ini'
-* `string` / `filters` : Comma separated list of sections to show or not. To show all sections set to '', empty (default). In case-sensitive each section name can be: Vitals, Network, Hardware, Memory, Filesystems, Mbinfo, Upsinfo.'
+* `string` / `cmd` : The command to query.
 
 #### Responses
 
-* `array` / `errors` : List of errors.
+* `array.` / `path` : The command's path.
 
 #### Permissions
 
@@ -2068,4 +2032,4 @@ Retrieve system information. If phpSysInfo get on error then return a array in '
 
 
 
-Exported 121 commands by `commandHelpWikiExport` at 2015-08-23 12:16:33
+Exported 119 commands by `commandHelpWikiExport` at 2015-08-23 12:44:49
