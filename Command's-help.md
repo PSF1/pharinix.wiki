@@ -9,7 +9,7 @@
 Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
 
-It add 119 command(s):
+It add 123 command(s):
 
 ### addBlockToPage
 
@@ -41,7 +41,7 @@ Add a command, with parameters, to the boot process. This will executed with eac
 
 #### Responses
 
-* `string` / `uid` : Unique ID to we can delete the boot command.
+* `string` / `uid` : Unique ID, with that we can delete the boot command later.
 
 #### Permissions
 
@@ -1243,7 +1243,7 @@ Scan Pharinix to find text in gettext functions: __(), __e(), n__(), n__e(), p__
 
 ### gettextExtract
 
-Scan a folder to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP and JS files.
+Scan a folder to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP, HTML, HTM and JS files, HTML and HTM files will be explored how a PHP file, please, don't insert JavaScript in it.
 
 #### Parameters
 
@@ -1483,6 +1483,78 @@ Do a direct query to the local data base. IMPORTANT: This command is so dangerou
 #### Responses
 
 * `array` / `recordset` : Array with results.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### lpClose
+
+Close a monitor process.
+
+#### Parameters
+
+* `string` / `id` : Monitor ID.
+
+#### Responses
+
+* `boolean` / `ok` : TRUE if exist and it's closed.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### lpRead
+
+Read the state of a monitor process.
+
+#### Parameters
+
+* `string` / `id` : Monitor ID.
+
+#### Responses
+
+* `object` / `monitor` : Monitor object.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### lpReadAll
+
+Read all active monitors process.
+
+#### Parameters
+
+* `boolean` / `content` : Like you state too?
+
+#### Responses
+
+* `array` / `monitors` : List of monitors objects.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### lpStart
+
+Start a new monitor process. Monitors are safe mode compatible.
+
+#### Parameters
+
+* `string` / `label` : Global process label.
+
+#### Responses
+
+* `object` / `monitor` : Monitor object. The ID is in the id attribute.
 
 #### Permissions
 
@@ -2032,4 +2104,4 @@ Get path where a command is.
 
 
 
-Exported 119 commands by `commandHelpWikiExport` at 2015-08-23 12:44:49
+Exported 123 commands by `commandHelpWikiExport` at 2015-08-30 19:22:31
