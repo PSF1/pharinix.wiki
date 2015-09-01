@@ -9,7 +9,7 @@
 Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
 
-It add 123 command(s):
+It add 125 command(s):
 
 ### addBlockToPage
 
@@ -1508,6 +1508,20 @@ Close a monitor process.
 * `Group`: root
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
+### lpDemo
+
+Start a long time process to allow see Monitor alive.
+
+#### Parameters
+
+* `integer` / `step` : Sleep seconds in each step. This demo have 100 steps.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 ### lpRead
 
 Read the state of a monitor process.
@@ -1555,6 +1569,16 @@ Start a new monitor process. Monitors are safe mode compatible.
 #### Responses
 
 * `object` / `monitor` : Monitor object. The ID is in the id attribute.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### lpViewer
+
+HTML monitor process viewer.
 
 #### Permissions
 
@@ -2104,4 +2128,4 @@ Get path where a command is.
 
 
 
-Exported 123 commands by `commandHelpWikiExport` at 2015-08-30 19:22:31
+Exported 125 commands by `commandHelpWikiExport` at 2015-09-02 00:15:41
