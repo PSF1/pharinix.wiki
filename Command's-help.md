@@ -4,7 +4,7 @@
 
 ###### Licence: GNU GENERAL PUBLIC LICENSE Version 2
 
-###### core version 1.08.06, Pharinix Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### core version 1.09.05, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
 Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
@@ -187,8 +187,9 @@ Add a new user. All parameters are requires.
 
 * `string` / `mail` : The user mail.
 * `string` / `pass` : The password in plain text.
-* `string` / `name` : User name or nick, used how default group name too.
+* `string` / `name` : User name or nick.
 * `string` / `title` : User complete name.
+* `string` / `group` : Default group. It get the value 'user' if not set.
 
 #### Responses
 
@@ -1404,11 +1405,13 @@ Redirect the browser to home.
 
 ### goTo
 
-Redirect the browser to a 'local' URL.
+Execute a command and redirect the browser to a 'local' URL.
 
 #### Parameters
 
-* `string` / `path` : The URL path to go to. Ex. 'help/console' to go to the console.
+* `string` / `gtpath` : The URL path to go to. Ex. 'help/console' to go to the console.
+* `string` / `cmd` : A optional command to execute before go to the URL.
+* `args` / `any` : Any number of parameters to pass to the command.
 
 #### Permissions
 
@@ -1506,7 +1509,7 @@ Close a monitor process.
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 ### lpDemo
 
@@ -1520,7 +1523,7 @@ Start a long time process to allow see Monitor alive.
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 ### lpRead
 
@@ -1538,7 +1541,7 @@ Read the state of a monitor process.
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 ### lpReadAll
 
@@ -1556,11 +1559,11 @@ Read all active monitors process.
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 ### lpStart
 
-Start a new monitor process. Monitors are safe mode compatible.
+Start a new monitor process. Monitors are safe mode compatible. Only login users can call this command.
 
 #### Parameters
 
@@ -1574,7 +1577,7 @@ Start a new monitor process. Monitors are safe mode compatible.
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 ### lpViewer
 
@@ -1584,7 +1587,7 @@ HTML monitor process viewer.
 
 * `Owner`: root
 * `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+* `Flags`: Owner: Group: All:Execute
 
 ### man
 
@@ -2128,4 +2131,4 @@ Get path where a command is.
 
 
 
-Exported 125 commands by `commandHelpWikiExport` at 2015-09-02 00:15:41
+Exported 125 commands by `commandHelpWikiExport` at 2015-09-10 23:53:40
