@@ -4,12 +4,12 @@
 
 ###### Licence: GNU GENERAL PUBLIC LICENSE Version 2
 
-###### core version 1.09.05, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### core version 1.09.11, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
 Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
 
-It add 125 command(s):
+It add 129 command(s):
 
 ### addBlockToPage
 
@@ -206,6 +206,8 @@ Add a new user. All parameters are requires.
 ### batch
 
 Execute a serial of commands. The output of a command will be the input parameters of the next command. Always call to captureEndAll at the end.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -548,6 +550,8 @@ To change owner, and/or group, of the node types or nodes.
 
 Display commands help.
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -698,6 +702,8 @@ Delete a user by ID or mail.
 
 Eval, echo, a HTML+PHP code
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `html` : String to evaluate.
@@ -712,6 +718,28 @@ Eval, echo, a HTML+PHP code
 
 Echo to browser the JSON representation of parameters, try to change the HTTP header to Content-type: application/json.
 
+###### (Do a direct output to the client.)
+
+###### (Designed to be a communication interface.)
+
+#### Parameters
+
+* `args` / `some` : It can receive any amount of parameters.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### echoSimpleXML
+
+Echo to browser the XML representation of parameters, try to change the HTTP header to Content-type: application/xml.
+
+###### (Do a direct output to the client.)
+
+###### (Designed to be a communication interface.)
+
 #### Parameters
 
 * `args` / `some` : It can receive any amount of parameters.
@@ -725,6 +753,10 @@ Echo to browser the JSON representation of parameters, try to change the HTTP he
 ### echoText
 
 Echo to browser the print_r() representation of parameters, try to change the HTTP header to Content-type: text/plain.
+
+###### (Do a direct output to the client.)
+
+###### (Designed to be a communication interface.)
 
 #### Parameters
 
@@ -750,6 +782,8 @@ Close the user session.
 
 Show a form to execute a command.
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -759,6 +793,8 @@ Show a form to execute a command.
 ### executeCommandOnline
 
 Show a form to define the command to execute.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -773,6 +809,8 @@ Show a form to define the command to execute.
 ### formatFieldBool
 
 Format boolean field to read or write.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -799,6 +837,8 @@ Format boolean field to read or write.
 
 Format datetime field to read or write how date.
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `fieldname` : Field name to the form control.
@@ -823,6 +863,8 @@ Format datetime field to read or write how date.
 ### formatFieldDouble
 
 Format decimal field to read or write.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -849,6 +891,8 @@ Format decimal field to read or write.
 
 Format HTML text field to read or write.
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `fieldname` : Field name to the form control.
@@ -873,6 +917,8 @@ Format HTML text field to read or write.
 ### formatFieldInteger
 
 Format integer field to read or write.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -899,6 +945,8 @@ Format integer field to read or write.
 
 Format longtext field to read or write.
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `fieldname` : Field name to the form control.
@@ -923,6 +971,8 @@ Format longtext field to read or write.
 ### formatFieldPassword
 
 Format password field to read or write.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -949,6 +999,8 @@ Format password field to read or write.
 
 Format string field to read or write.
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `fieldname` : Field name to the form control.
@@ -973,6 +1025,8 @@ Format string field to read or write.
 ### getBaseJS
 
 Echo base javascript assets with a content-type header of application/javascript.
+
+###### (Do a direct output to the client.)
 
 #### Permissions
 
@@ -1053,6 +1107,8 @@ Return the node content.
 
 Show node content in HTML.
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `type` : Node type.
@@ -1096,6 +1152,8 @@ Get array definition of node type.
 ### getNodeTypeDefHtml
 
 Display definition of node type.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -1164,6 +1222,16 @@ Return list of nodes from a node type. All field's names must be enclosed with '
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+### getPages
+
+Get the list of page definitions.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 ### getRWUrls
 
 Return a complete list of URL rewrites.
@@ -1177,20 +1245,6 @@ Return a complete list of URL rewrites.
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
-
-### getRegisteredHooks
-
-Get info about registered hook handlers.
-
-#### Responses
-
-* `array` / `hooks` : Hooks list.
-
-#### Permissions
-
-* `Owner`: root
-* `Group`: root
-* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### getSession
 
@@ -1419,9 +1473,57 @@ Execute a command and redirect the browser to a 'local' URL.
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+### hooksAddPermanent
+
+Add a permanent hook handler.
+
+#### Parameters
+
+* `string` / `hook` : The hook to hand.
+* `string` / `file` : File path with the handler code.
+* `string` / `func` : Function or method that handle the hook. Ex. foo, or clas::foo
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### hooksDelPermanent
+
+Remove a permanent hook handler.
+
+#### Parameters
+
+* `string` / `hook` : The hook to hand.
+* `string` / `file` : File path with the handler code.
+* `string` / `func` : Function or method that handle the hook. Ex. foo, or clas::foo
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### hooksGetRegistered
+
+Get info about registered hook handlers.
+
+#### Responses
+
+* `array` / `hooks` : Hooks list.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 ### iconsList
 
 Display reference icon's list.
+
+###### (Do a direct output to the client.)
 
 #### Permissions
 
@@ -1583,6 +1685,8 @@ Start a new monitor process. Monitors are safe mode compatible. Only login users
 
 HTML monitor process viewer.
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -1611,6 +1715,8 @@ Get help about a command how array. Ex. man ('cmd' => 'man'). Get this help.
 
 Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
 
+###### (Do a direct output to the client.)
+
 #### Parameters
 
 * `string` / `cmd` : The command to query.
@@ -1625,6 +1731,8 @@ Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this 
 
 Show a form to get help about a command.
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -1634,6 +1742,8 @@ Show a form to get help about a command.
 ### menuInlineToHTML
 
 Transform a menu to HTML inline navigation bar
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -1792,6 +1902,8 @@ Return a new unique ID as string.
 
 Nothing to do
 
+###### (Designed to be a communication interface.)
+
 #### Permissions
 
 * `Owner`: root
@@ -1801,6 +1913,8 @@ Nothing to do
 ### pageToHTML
 
 Transform a page to HTML
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -1815,6 +1929,8 @@ Transform a page to HTML
 ### phpInfo
 
 Display phpInfo() response.
+
+###### (Do a direct output to the client.)
 
 #### Permissions
 
@@ -1861,6 +1977,8 @@ Return the content of the commandDriver register.
 ### rewriteBasicList
 
 Echo a list of URLs in the system.
+
+###### (Do a direct output to the client.)
 
 #### Permissions
 
@@ -1943,6 +2061,8 @@ Change active user without logout and login. This is the unique method to get ro
 
 Show template grid editor.
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -1953,6 +2073,8 @@ Show template grid editor.
 
 Echo a json list of templates. ['default', ...]}
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -1962,6 +2084,8 @@ Echo a json list of templates. ['default', ...]}
 ### templateEditorSave
 
 Save a user template from the template editor.
+
+###### (Do a direct output to the client.)
 
 #### Parameters
 
@@ -2005,6 +2129,8 @@ Transform a XML template to HTML, it not build blocks.
 ### textUrlEncoder
 
 Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons Attribution-ShareAlike 2.0 License, http://creativecommons.org/licenses/by-sa/2.0/, by Eric Meyer, http://meyerweb.com/eric/tools/dencoder/.
+
+###### (Do a direct output to the client.)
 
 #### Permissions
 
@@ -2064,6 +2190,8 @@ Add a new trace message
 
 Print trace information in HTML format
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -2105,6 +2233,8 @@ Capture final resources consumed
 
 Print resource consume in HTML format
 
+###### (Do a direct output to the client.)
+
 #### Permissions
 
 * `Owner`: root
@@ -2131,4 +2261,4 @@ Get path where a command is.
 
 
 
-Exported 125 commands by `commandHelpWikiExport` at 2015-09-10 23:53:40
+Exported 129 commands by `commandHelpWikiExport` at 2015-09-22 00:14:42
