@@ -378,6 +378,7 @@ Return configuration file path.
 #### Responses
 
 * `string` / `path` : Configuration file path.
+* `string` / `best` : The best file path.
 
 #### Permissions
 
@@ -2259,6 +2260,99 @@ Get path where a command is.
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+## Module 'phpSysInfo v 3.2.2'
+
+###### Licence: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
+
+###### phpsysinfo version 1.5, Copyright (c), 1999-2008, Uriah Welcome (precision@users.sf.net), Copyright (c), 1999-2009, Michael Cramer (bigmichi1@users.sf.net), Copyright (c), 2007-2008, Audun Larsen (xqus@users.sf.net), Copyright (c), 2007-2015, Erkan Valentin, Copyright (c), 2009-2015, Mieczyslaw Nalewaj (namiltd@users.sf.net), Copyright (c), 2010-2012, Damien Roth (iysaak@users.sf.net), Pharinix mod Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+
+phpSysInfo: a customizable PHP script that displays information about your system nicely.  [See more information.](https://github.com/PSF1/pharinix_mod_phpsysinfo "See more information.")
 
 
-Exported 129 commands by `commandHelpWikiExport` at 2015-09-22 00:14:42
+It add 5 command(s):
+
+### psiAddHost
+
+Add a new Pharinix host to host's list, node type 'psihost'.
+
+#### Parameters
+
+* `string` / `url` : Pharinix host's URL.
+* `string` / `user` : Username.
+* `string` / `pass` : Password.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
+
+### psiBlock
+
+Display server information how HTML.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### psiDelHost
+
+Delete a Pharinix host to host's list.
+
+#### Parameters
+
+* `string` / `url` : Pharinix host's URL.
+
+#### Responses
+
+* `boolean` / `ok` : TRUE if ok.
+* `array` / `trace` : Delete node responses.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
+
+### psiGetIcon
+
+Download a system icon.
+
+###### (Do a direct output to the client.)
+
+#### Parameters
+
+* `string` / `file` : PNG system icon to download.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### psiInfo
+
+Retrieve system information. If phpSysInfo get on error then return a array in 'errors'.
+
+#### Parameters
+
+* `string` / `plugin` : Plugin to use. See 'usr/phpsysinfo/drivers/phpsysinfo.ini'
+* `string` / `filters` : Comma separated list of sections to show or not. To show all sections set to '', empty (default). In case-sensitive each section name can be: Vitals, Network, Hardware, Memory, Filesystems, Mbinfo, Upsinfo.'
+
+#### Responses
+
+* `array` / `errors` : List of errors.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+
+
+Exported 134 commands by `commandHelpWikiExport` at 2015-09-26 23:56:14
