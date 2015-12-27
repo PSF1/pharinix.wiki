@@ -4,12 +4,22 @@
 
 ###### Licence: GNU GENERAL PUBLIC LICENSE Version 2
 
-###### core version 1.09.11, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### core version 1.12.04, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
 Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
 
-It add 129 command(s):
+It add 145 command(s):
+
+### APCClear
+
+Clear PHP APC cache.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addBlockToPage
 
@@ -585,7 +595,7 @@ Download a remote file from a HTTP or HTTPS URL. (Requires cURL installed in PHP
 
 * `booelan` / `ok` : TRUE if the download is OK.
 * `string` / `msg` : If download error this contains the error message.
-* `file` : If download ok, contains the downloaded file path. Please remove the temporal file when finish with it.
+* `string` / `file` : If download ok, contains the downloaded file path. Please remove the temporal file when finish with it.
 
 #### Permissions
 
@@ -699,6 +709,24 @@ Delete a user by ID or mail.
 * `Group`: root
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
+### echo
+
+Echo the parameters to HTML. This command allow see parameters that come to a command in a pageToHTML block.
+
+###### (Do a direct output to the client.)
+
+###### (Designed to be a communication interface.)
+
+#### Parameters
+
+* `args` / `any` : Some parameters.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 ### echoHTML
 
 Eval, echo, a HTML+PHP code
@@ -806,6 +834,20 @@ Show a form to define the command to execute.
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
+
+### fileRm
+
+Remove a file from server.
+
+#### Parameters
+
+* `string` / `path` : File path to remove.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### formatFieldBool
 
@@ -1532,6 +1574,66 @@ Display reference icon's list.
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+### inlineExitRootForm
+
+
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### inlineGetRootForm
+
+
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### inlineLoginForm
+
+
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### inlineLogoutForm
+
+
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### inlineSubNodeTypesForm
+
+
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 ### isBasicNodeFieldType
 
 Identify a field's node type how basic type or it's a reference to another node type.
@@ -1742,13 +1844,54 @@ Show a form to get help about a command.
 
 ### menuInlineToHTML
 
-Transform a menu to HTML inline navigation bar
+Default inline navigation bar
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### mnuAdd
+
+Add a new menu option.
+
+#### Parameters
+
+* `string` / `slugname` : A required unique name used how reference
+* `bool` / `isbrand` : Show this option how a menu title, or brand
+* `bool` / `isnotsudoed` : Show option if the user is not root
+* `bool` / `isnotloged` : Show option if the user is not loged
+* `bool` / `havegroup` : Show option if the user have the group setup in the field params
+* `bool` / `issudoed` : Show option if the user is root
+* `string` / `linkto` : URL linked from this option, if set value 'command' it execute the command, and parameters, associated
+* `integer` / `parent` : Owner option
+* `string` / `title` : A title string for this node.
+* `bool` / `isloged` : Show option if the user is logged
+* `longtext` / `params` : Command parameters if linkto value is 'command'
+* `string` / `cmd` : Command to execute if linkto value is 'command'
+* `bool` / `opennew` : Open in a new window or tab
+* `bool` / `onlyparent` : TRUE if it's only a parent option without action
+* `integer` / `order` : Order value, 0 first.
+* `string` / `aling` : Menu alignment, it could be center, left or right
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### mnuRenderHead
+
+Render a menu in HTML how inline navigation bar
 
 ###### (Do a direct output to the client.)
 
 #### Parameters
 
-* `string` / `menu` : Menu to convert.
+* `string` / `menu` : Menu ID, slugname, to render.
 
 #### Permissions
 
@@ -1852,6 +1995,27 @@ Install a module from GitHub project, it must be from a tag release ZIP file. (R
 * `Group`: root
 * `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
+### modInstallFromLocalFolder
+
+Install a module from a local folder.
+
+#### Parameters
+
+* `string` / `path` : Optional path where install the module, relative to Pharinix root path. If not defined the default path is 'usr/'
+* `string` / `folder` : Path to the folder with the new module.
+
+#### Responses
+
+* `booelan` / `ok` : TRUE if the installation is OK.
+* `string` / `msg` : If install error this contains the error message.
+* `string` / `path` : If install ok contains the install path.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
 ### modInstalled
 
 List installed modules. Only root can read the list from the database.
@@ -1899,6 +2063,28 @@ Return a new unique ID as string.
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+### nodeList
+
+List nodes.
+
+###### (Do a direct output to the client.)
+
+#### Parameters
+
+* `string` / `nodetype` : Node type is from.
+* `string` / `fields` : Comma separated string list. Optional, default '*'.
+* `string` / `where` : Where condition.
+* `string` / `order` : Order by fields.
+* `string` / `group` : Group by fields.
+* `integer` / `offset` : Index of first node to return. Optional, default 0.
+* `integer` / `length` : Number of nodes to return from the offset. Optional, default 100.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 ### nothing
 
 Nothing to do
@@ -1910,6 +2096,35 @@ Nothing to do
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
+
+### obfPass
+
+Obfuscate a password.
+
+#### Parameters
+
+* `string` / `pass` : Password to obfuscate.
+
+#### Responses
+
+* `string` / `pass` : Raw password.
+* `string` / `obf` : Obfuscated password.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### opCacheClear
+
+Clear PHP Opcache.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### pageToHTML
 
@@ -1987,6 +2202,20 @@ Echo a list of URLs in the system.
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+### rewriteContext
+
+Return the URLs context.
+
+#### Parameters
+
+* `boolean` / `html` : Echo response how HTML too.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 ### setMyLang
 
 Set the session language.
@@ -2005,6 +2234,20 @@ Set the session language.
 * `Owner`: root
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
+
+### showAreas
+
+Change the debug show_areas configuration to pageToHTML.
+
+#### Parameters
+
+* `boolean` / `show` : True to show areas.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### sleep
 
@@ -2260,6 +2503,121 @@ Get path where a command is.
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+## Module 'Bootstrap 3 dialog'
+
+###### Licence: MIT License
+
+###### pharinix_mod_bootstrap3_dialog version 1.0, Copyright 2015 javanoob@hotmail.com, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+
+Make use of Bootstrap Modal more monkey-friendly. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrap3_dialog "See more information.")
+
+
+It add 1 command(s):
+
+### incBS3Dialog
+
+Print HTML includes to Bootstrap 3 dialog.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+## Module 'Bootstrap modal'
+
+###### Licence: Apache License Version 2.0, January 2004
+
+###### pharinix_mod_bootstrap_modal version 2.2.6, Copyright 2012 Jordan Schroter, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+
+Extends the default Bootstrap Modal class. Responsive, stackable, ajax and more. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrap_modal "See more information.")
+
+
+It add 1 command(s):
+
+### incBSModal
+
+Print HTML includes to Bootstrap modal.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+## Module 'Bootstrap dual listbox'
+
+###### Licence: Apache License, Version 2.0
+
+###### pharinix_mod_bootstrap_duallistbox version 3.0.2, Copyright 2013-2014 István Ujj-Mészáros, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+
+Responsive dual listbox widget optimized for Twitter Bootstrap. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrap_duallistbox "See more information.")
+
+
+It add 1 command(s):
+
+### incDualListbox
+
+Print HTML includes to duallistbox.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+## Module 'Bootstrap form validator'
+
+###### Licence: MIT
+
+###### pharinix_mod_bootstrapvalidator version 0.5.2, (c) 2013 - 2014 Nguyen Huu Phuoc, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+
+The best jQuery plugin to validate form fields. Designed to use with Bootstrap 3. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrapvalidator "See more information.")
+
+
+It add 1 command(s):
+
+### incFormValidator
+
+Print HTML includes to bootstrapvalidator.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+## Module 'Raphaël - JavaScript Vector Library'
+
+###### Licence: MIT License
+
+###### raphael_js version 2.1.4, Copyright © 2008-2012 Dmitry Baranovskiy (http://raphaeljs.com), Copyright © 2008-2012 Sencha Labs (http://sencha.com)
+
+Small JavaScript library that should simplify your work with vector graphics on the web. [See more information.](https://github.com/PSF1/pharinix_mod_raphael "See more information.")
+
+
+It add 1 command(s):
+
+### incRaphaelJS
+
+Print HTML includes to Raphael JS.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
 ## Module 'phpSysInfo v 3.2.2'
 
 ###### Licence: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
@@ -2353,6 +2711,69 @@ Retrieve system information. If phpSysInfo get on error then return a array in '
 * `Group`: root
 * `Flags`: Owner: Group: All:Execute
 
+## Module 'User GUI'
+
+###### Licence: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
+
+###### pharinix_mod_usergui version 1.0, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+
+Pharinix visual user management. [See more information.]( "See more information.")
 
 
-Exported 134 commands by `commandHelpWikiExport` at 2015-09-26 23:56:14
+It add 4 command(s):
+
+### uauiAddUser
+
+Show a add user form.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### uauiAdminUsers
+
+Show a user management form.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+### uauiEditMyAccount
+
+Show a form to edit the current user.
+
+###### (Do a direct output to the client.)
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
+
+### uauiEditUser
+
+Show edit user form.
+
+###### (Do a direct output to the client.)
+
+#### Parameters
+
+* `integer` / `user` : User ID to edit.
+
+#### Permissions
+
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
+
+
+
+Exported 159 commands by `commandHelpWikiExport` at 2015-12-27 13:38:51
