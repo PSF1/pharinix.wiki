@@ -6,6 +6,8 @@ Pharinix have help integrated over all commands. At home page you can see three 
 
 All commands have the next structure:
 
+```php
+
 //TODO: Update commands wiki.
 
 if (!class_exists("commandNothing")) {
@@ -25,6 +27,7 @@ if (!class_exists("commandNothing")) {
     }
 }
 return new commandNothing();
+```
 
 When Pharinix call driverCommand::run('nothing', ...), for example, it search the file 'nothing.php' in each path, load the file, and execute commandNothing::run($params). See <https://github.com/PSF1/pharinix/wiki/Database-information>
 
