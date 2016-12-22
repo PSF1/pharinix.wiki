@@ -88,7 +88,7 @@ All commands have two hooks, before and after the execution. For example, to `no
 
 Hooks list:
 
-You can get a complete list of hooks in your sistem with the command `getCommandHelp`.
+You can get a complete list of hooks in your system with the command `getCommandHelp`.
 
 ```php
 "2": {
