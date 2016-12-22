@@ -19,9 +19,26 @@ if (!class_exists("commandNothing")) {
 
         public static function getHelp() {
             return array(
-                "description" => "Nothing to do", 
-                "parameters" => array(), 
-                "response" => array()
+                "package" => 'core', // Module slugname
+                "description" => __("Nothing to do"), // Command description
+                "parameters" => array(), // Parameters description
+                "response" => array(), // Response description
+                "type" => array(
+                    "parameters" => array(), // Parameters type declarations
+                    "response" => array(), // Response type declarations
+                ),
+                "echo" => false, // TRUE if the command output to the client
+                "interface" => true, // TRUE if the command transform and output parameters to the client
+//                "hooks" => array( // Hooks declarations
+//                        array(
+//                            "name" => "nothingHook",
+//                            "description" => "sadasdaAllow rewrite a HTML alert message.",
+//                            "parameters" => array(
+//                                "alert" => "asdasdResponse to be echoed to the client.",
+//                                "msg" => "asdasdThe message to show."
+//                            )
+//                        )
+//                )
             );
         }
     }
