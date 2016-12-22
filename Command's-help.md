@@ -1,751 +1,751 @@
 # Command's list
 
-## Módulo 'Pharinix'
+## Module 'Pharinix'
 
-###### Licencia: 'GNU GENERAL PUBLIC LICENSE Version 2'
+###### Licence: GNU GENERAL PUBLIC LICENSE Version 2
 
-###### core versión 2.11.12, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### core version 2.11.12, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [Ver más información.](https://github.com/PSF1/pharinix "Ver más información.")
+Light weight framework with many interesting features. Data model with unix like security, configurable with it self, URL rewrite and mapping, etc... it's the perfect backend to your application. [See more information.](https://github.com/PSF1/pharinix "See more information.")
 
 
-Añade 162 comando(s):
+It add 162 command(s):
 
 ### APCClear
 
 Clear PHP APC cache.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addBlockToPage
 
-Añade un bloque a una página.
+Add a block to a page.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `page` : Nombre de página.
-* `string` / `idcol` : ID de columna donde poner el bloque.
-* `string` / `cmd` : Comando a ejecutar.
-* `string` / `parameters` : Parámetros de comando, debe ser una cadena codificada como URL.
-* `integer` / `priority` : Orden de bloques. Por defecto 0, el primero.
+* `string` / `page` : Name ID of page.
+* `string` / `idcol` : Column ID where put the block.
+* `string` / `cmd` : Command to execute.
+* `string` / `parameters` : Parameters of command, it must be a URL encoded string.
+* `integer` / `priority` : Order of blocks. Default 0, first.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addBooting
 
-Añade un comando, con parametros, al proceso de arranque. Será ejecutado con cada petición.
+Add a command, with parameters, to the boot process. This will executed with each user petition.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : Comando a ejecutar
-* `string` / `parameters` : Cadena POST a añadir al comando.
-* `integer` / `priority` : Prioridad de ejecución.
+* `string` / `cmd` : Command to execute
+* `string` / `parameters` : Post string to put in the command.
+* `integer` / `priority` : Priority of execution.
 
-#### Respuestas
+#### Responses
 
-* `string` / `uid` : ID única, con ella podremos borrar el comando de arranque más tarde.
+* `string` / `uid` : Unique ID, with that we can delete the boot command later.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addFieldFormat
 
-Añade un nuevo formateador de campo.
+Add a new field formatter.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : Comando que puede formatear el campo.
-* `string` / `type` : Tipo básico a formatear.
-* `boolean` / `isread` : Puede formatear campos en solo lectura.
-* `boolean` / `iswrite` : Puede formatear campos en lectura y escritura.
-* `boolean` / `isdefault` : Este formateador es el formateador por defecto para este tipo.
+* `string` / `cmd` : Command that can format the field.
+* `string` / `type` : Basic type to format.
+* `boolean` / `isread` : Can format field to read only.
+* `boolean` / `iswrite` : Can format field to read & write.
+* `boolean` / `isdefault` : This formatter is the default formatter to this type.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addGroup
 
 Add a new user group to Pharinix.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `group` : Group name
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addNode
 
-Añade un nuevo nodo.
+Add a new node.
 
-#### Parámetros
+#### Parameters
 
-* `args` / `any` : Un parámetro por cada campo del tipo.
-* `string` / `nodetype` : Origen del tipo de nodo.
+* `args` / `any` : A parameter for each field of the type.
+* `string` / `nodetype` : Node type is from.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : Nodo añadido True/False.
-* `string` / `msg` : Si hubo error, es el mensaje acerca del error
-* `integer` / `nid` : ID del nuevo nodo
+* `boolean` / `ok` : True/False node added
+* `string` / `msg` : If error, it's a message about error
+* `integer` / `nid` : ID of new node
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### addNodeField
 
-Añade un nuevo campo a un tipo de nodo. Se necesita permido de actualización sobre el tipo de nodo.
+Add a new field to a node type. It need update permission over the node type.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Nombre de campo
-* `string` / `type` : Tipo de campo: longtext, bool, datetime, double, integer, string, password, htmltext, nodesec o otro tipo de nodo
-* `boolean` / `iskey` : Cualquier otro registro puede tener el mismo valor. Esta funcionalidad no está usando implementación de base de datos.
-* `integer` / `len` : Longitud de campo si lo necesita
-* `boolean` / `required` : True/False Campo requerido
-* `boolean` / `readonly` : True/False Campo no escribible
-* `boolean` / `locked` : True/False Campo de sistema
-* `boolean` / `multi` : True/False Campo multivalor, solo se aplica sobre relaciones con otros tipos de nodo.
-* `string` / `node_type` : Nombre del tipo de nodo
-* `string` / `default` : Valor por defecto
-* `string` / `label` : Etiqueta a mostrar
-* `string` / `help` : Ayuda sobre el campo
+* `string` / `name` : Field name
+* `string` / `type` : Field type: longtext, bool, datetime, double, integer, string, password, htmltext, nodesec or other node type
+* `boolean` / `iskey` : Any other record can have some value. This functionality is not using database implementation.
+* `integer` / `len` : Field length if need it
+* `boolean` / `required` : True/false Required field
+* `boolean` / `readonly` : True/false Not writable field
+* `boolean` / `locked` : True/false System field
+* `boolean` / `multi` : True/false multivalue field, only applicable on relations with other node types.
+* `string` / `node_type` : Node type name
+* `string` / `default` : Default value
+* `string` / `label` : Label to show
+* `string` / `help` : Help about field
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : True/False Campo añadido
-* `string` / `msg` : Si hubo error, es el mensaje acerca del error
+* `boolean` / `ok` : True/False field added
+* `string` / `msg` : If error, it's a message about error
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addNodeType
 
-Añade un nuevo tipo de nodo, con un campo de texto con nombre 'title' por defecto.
+Add a new node type, with a default string field with name 'title'.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Nombre del tipo de nodo
-* `boolean` / `locked` : True/False Campo del sistema. Opcional, por defecto false.
-* `string` / `label_field` : Nombre del campo usado como etiqueta al listar nodos. Opcional, por defecto 'title'.
+* `string` / `name` : Node type name
+* `boolean` / `locked` : True/false System field. Optional, default false.
+* `string` / `label_field` : Name of the field used how label to list nodes. Optional, default 'title'.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : True/False Campo añadido
-* `string` / `msg` : Si hubo error, es el mensaje acerca del error
-* `integer` / `nid` : ID del nuevo tipo de nodo
+* `boolean` / `ok` : True/False field added
+* `string` / `msg` : If error, it's a message about error
+* `integer` / `nid` : ID of new node type
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addPage
 
-Añade una nueva página.
+Add a new page.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : ID de página.
-* `string` / `template` : Opcional, ruta del archivo XML de plantilla.
-* `string` / `title` : Titulo de página.
-* `string` / `description` : Descripción de página.
-* `string` / `keys` : Meta palabras clave de página.
-* `string` / `url` : URL de página opcional.
+* `string` / `name` : ID of page.
+* `string` / `template` : Optional, path to the XML template file.
+* `string` / `title` : Page title.
+* `string` / `description` : Page description.
+* `string` / `keys` : Page meta key words.
+* `string` / `url` : Optional page URL.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addUrl
 
-Añade una nueva URL a la lista rewrite.
+Add a new URL to the rewrite list.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `url` : La nueva URL, relativa a la raíz. Ej. home para http://127.0.0.1/home
-* `string` / `cmd` : Cadena codificada como POST con el comando y los parámetros. Ej. command=pageToHTML&page=home
+* `string` / `url` : The new URL, relative at root. Ex. home to http://127.0.0.1/home
+* `string` / `cmd` : POST's encoded string with command and parameters. Ex. command=pageToHTML&page=home
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si se añadió la nueva URL.
-* `string` / `msg` : Si FALSE contiene el mensaje de error.
+* `boolean` / `ok` : TRUE if new URL added.
+* `string` / `msg` : If FALSE contain the error message.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### addUser
 
-Añade un nuevo usuario. Todos los parámetros son requeridos.
+Add a new user. All parameters are requires.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `mail` : El correo de usuario.
-* `string` / `pass` : La clave en texto plano.
-* `string` / `name` : Nombre de usuario o nickname.
-* `string` / `title` : Nombre completo de usuario.
-* `string` / `group` : Grupo por defecto. Obtiene el valor 'user' si no se especifica.
+* `string` / `mail` : The user mail.
+* `string` / `pass` : The password in plain text.
+* `string` / `name` : User name or nick.
+* `string` / `title` : User complete name.
+* `string` / `group` : Default group. It get the value 'user' if not set.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si el usuario se añadió.
-* `string` / `msg` : Si ok es FALSE contiene el mensaje de error.
-* `integer` / `nid` : Si ok es TRUE contiene la nueva ID de usuario.
+* `boolean` / `ok` : TRUE if the user is added.
+* `string` / `msg` : If ok is FALSE contains the error message.
+* `integer` / `nid` : If ok is TRUE contains the new user ID.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### batch
 
-Ejecuta una serie de comandos. La salida de un comando será los parámetros de entrada del siguiente comando. Siempre llama a captureEndAll al final.
+Execute a serial of commands. The output of a command will be the input parameters of the next command. Always call to captureEndAll at the end.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `array` / `starter` : Lista de parametro a mezclar al principio.
-* `array` / `commands` : Lista de comandos y parámetros por defecto. Estos parametros, si hay alguno, serán mezclados con la salida del comando anterior, con prioridad de este, y pasados como parámetros combinados. Ej: [['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ...]. Si pasas como comando '#clean' entonces batch limpia la salida mezclada.
-* `string` / `echoed` : Si es vacío o no está definido la salida saldrá en la respuesta, sino será pasada como parametros al comando en este parámetro. Ej: 'echoed' => 'echoJson' mostrará al navegador una representación en json de la respuesta.
+* `array` / `starter` : Array of parameters to merge at the start.
+* `array` / `commands` : Array of commands and default parameters. This parameters, if any, will be merged with de output of previous command, with priority to this, and passed how combined parameters. Ex, [['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ['nothing' => 'ignoredparam1=A&ignoredparam2=B'], ...]. If you pass how command '#clean' then batch clear the merged output.
+* `string` / `echoed` : If is empty or not define the output will out in response, else will be passed how parameters to the command in this parameter. Ex: 'echoed' => 'echoJson' will echo to the browser a json representation of the response.
 
-#### Respuestas
+#### Responses
 
-* `args` / `any` : La respuesta final de batch.
-* `boolean` / `ok` : Si hubo errores será FALSE, sino no estará definido.
-* `string` / `msg` : Si hubo errores será el mensaje de error, sino no estará definido.
-* `string` / `error` : Si hubo errores esta definido como cadena con el comando y sus parámetros de entrada, sino no estará definido.
+* `args` / `any` : The final response of the batch.
+* `boolean` / `ok` : If error is set to FALSE, else will be unset.
+* `string` / `msg` : If error is set to the error message, else will be unset. 
+* `string` / `error` : If error is set to a string with the command and her input parameters, else will be unset.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### captureEnd
 
-Su alguno, captura el buffer de salida al navegador actual y lo devuelve.
+If any, capture the actual echo buffer and return.
 
-#### Respuestas
+#### Responses
 
-* `string` / `buffer` : La cadena capturada.
+* `string` / `buffer` : The string captured.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### captureEndAll
 
-Se asegura que todos los buffers de salida están cerrados ignorando su contenido.
+Ensure that all the echo buffer are close ignoring her contents.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### captureStart
 
-Comienda la captura un buffer de salida. El motodo de captura tiene control sobre la pila de llamadas, por favor, ejecuta 'captureEndAll' para asegurar que todos los buffers quedan cerrados.
+Start a echo buffered capture. The capture methods have control about stack of calls, please execute 'captureEndAll' to ensure that all this buffers are closed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### cfgAddComment
 
-Añade un comentario en la configuración.
+Add a comment to configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección.
-* `string` / `comment` : Comentario de configuración.
+* `string` / `section` : Section.
+* `string` / `comment` : Configuration comment.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgAddPath
 
-Añade una nueva ruta de comandos.
+Add a new command path.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Nueva ruta a añadir.
+* `string` / `path` : New path to add.
 
-#### Respuestas
+#### Responses
 
-* `Path` : Valor de la ruta de comandos.
+* `Path` : Value of commands path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgAddSection
 
-Añade una nueva sección a la configuración.
+Add a new section to configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Nombre de sección, debe ser "[nombre]".
+* `string` / `section` : Section name, it must be "[name]".
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgDelComment
 
-Borra un comentario de configuración.
+Del a comment to configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección.
-* `string` / `comment` : Comentario de configuración a borrar.
+* `string` / `section` : Section.
+* `string` / `comment` : Configuration comment to delete.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgDelKey
 
-Borrar una clave/valor de configuración.
+Del a key/value of configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección.
-* `string` / `key` : Clave de configuración a borrar.
+* `string` / `section` : Section.
+* `string` / `key` : Configuration key to delete.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgDelPath
 
-Borrar una ruta de comandos.
+Delete a commands path.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Ruta a borrar.
+* `string` / `path` : Path to erase.
 
-#### Respuestas
+#### Responses
 
-* `Path` : Valor de la ruta de comandos.
+* `Path` : Value of commands path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgDelSection
 
-Borra una sección de configuración, y todo su contenido.
+Del a section of configuration, and all her content.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección.
+* `string` / `section` : Section.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgGetConfigPath
 
-Devuelve la ruta del archivo de configuración.
+Return configuration file path.
 
-#### Respuestas
+#### Responses
 
-* `string` / `path` : Ruta de archivo de configuración.
+* `string` / `path` : Configuration file path.
 * `string` / `best` : The best file path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgGetKeys
 
-Devuelve una lista de claves en la sección de configuración.
+Return a list of keys in a section in configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección a listar.
+* `string` / `section` : Section to list.
 
-#### Respuestas
+#### Responses
 
 * `array` / `keys` : Array of section names.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgGetPath
 
-Devuelve la ruta de comandos.
+Return commands path.
 
-#### Respuestas
+#### Responses
 
-* `Path` : Valor de la ruta de comandos.
+* `Path` : Value of commands path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgGetSections
 
-Devuelve una lista de secciones en la configuración.
+Return a list of sections in configuration.
 
-#### Respuestas
+#### Responses
 
-* `string` / `sections` : Arraay de nombres de sección.
+* `string` / `sections` : Array of section names.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgGetValue
 
-Devuelve el valor de una configuración.
+Return value of a configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección a listar.
-* `string` / `key` : Clave a leer.
+* `string` / `section` : Section to list.
+* `string` / `key` : Key to read.
 
-#### Respuestas
+#### Responses
 
-* `string` / `value` : Valor de configuración.
+* `string` / `value` : Value of configuration.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### cfgSetValue
 
-Modifica, o añade, un valor de configuración.
+Set, or add, a value of configuration.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `section` : Sección a listar.
-* `string` / `key` : Clave de configuración.
-* `string` / `value` : Valor a escribir.
+* `string` / `section` : Section to list.
+* `string` / `key` : Configuration key.
+* `string` / `value` : Value to write.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### chCRUDNode
 
-Para cambiar permisos de tipo de nodo o de nodo del que eres propietario.
+To change permission of node type or node that is owned by you.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo al que necesitas cambiar permisos.
-* `integer` / `nid` : ID del nodo que necesitas cambiar. Opcional, Si está definido intenta cambiar un nodo, sino intenta cambiar un tipo de nodo.
+* `string` / `nodetype` : Node type that you need change permission.
+* `integer` / `nid` : Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
 * `integer` / `segment` : Flag segment to alter, the segments index are ALL = 0, GROUP = 4, OWNER = 8.
 * `boolean` / `create` : Create flag.
 * `boolean` / `read` : Read flag.
 * `boolean` / `update` : Update flag.
 * `boolean` / `delete` : Delete flag.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si ha cambiado.
+* `boolean` / `ok` : TRUE if changed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### chmod
 
-Cambiar permisos de los comandos de los que eres propietario. Para ejecutar comandos solo se tiene en cuenta el permiso Ejecución.
+To change permission of command that is owned by you. To execute commands only Execution is considered.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : Comando al que necesitas cambiar los permisos.
-* `integer` / `flags` : Entero con los nuevos permisos.
+* `string` / `cmd` : Command that you need change permission.
+* `integer` / `flags` : Integer with the new permissions.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si ha cambiado.
+* `boolean` / `ok` : TRUE if changed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### chmodNode
 
-Para cambiar permisos de tipo de nodo o de nodo del que eres propietario.
+To change permission of node type or node that is owned by you.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo al que necesitas cambiar permisos.
-* `integer` / `nid` : ID del nodo que necesitas cambiar. Opcional, Si está definido intenta cambiar un nodo, sino intenta cambiar un tipo de nodo.
-* `integer` / `flags` : Entero con los nuevos permisos.
+* `string` / `nodetype` : Node type that you need change permission.
+* `integer` / `nid` : Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
+* `integer` / `flags` : Integer with the new permissions.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si ha cambiado.
+* `boolean` / `ok` : TRUE if changed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### chown
 
-Para cambiar el propietario, y/o el grupo, del comando.
+To change owner, and/or group, of the command.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : Comando al que necesitas cambiar de propietario.
-* `string` / `owner` : Correo de usuario o ID del nuevo usuario propietario. Si es null, o si no se pasa, el comando no lo cambia, para seleccionar a root debes pasarlo como 0, cero.
-* `string` / `group` : Titulo o ID del grupo. Si es null, o se pasa, el comando no lo cambia, para seleccionar a root debes pasarlo como 0, cero.
+* `string` / `cmd` : Command that you need change ownership.
+* `string` / `owner` : Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
+* `string` / `group` : Title or ID of the group. If it's null, or it is not set, command don't change it, to set  to root you must value how 0, zero.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si ha cambiado.
+* `boolean` / `ok` : TRUE if changed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### chownNode
 
-Para cambiar propietario, y/o grupo, del tipo de nodo o nodo.
+To change owner, and/or group, of the node types or nodes.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo al que necesitas cambiar el propietario o tipo del nodo a cambiar.
-* `integer` / `nid` : ID del nodo que necesitas cambiar. Opcional, Si está definido intenta cambiar un nodo, sino intenta cambiar un tipo de nodo.
-* `string` / `owner` : Correo del usuario o ID del nuevo propietario. Si es null, o si no se define, el comando no lo cambia, para asignar a root debe pasar el valor 0, cero.
-* `string` / `group` : Titulo o ID del grupo. Si es null, o si no se especifica, el comando no lo cambia, para indicar root debes pasar el valor 0, cero.
+* `string` / `nodetype` : Node type that you need change ownership or type of the node to change.
+* `integer` / `nid` : Node ID of the node that you need change. Optional, if it's set try change a node, else try change a node type.
+* `string` / `owner` : Mail of the user or ID of the new owner. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
+* `string` / `group` : Title or ID of the group. If it's null, or it is not set, command don't change it, to set to root you must value how 0, zero.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si ha cambiado.
+* `boolean` / `ok` : TRUE if changed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### commandHelp
 
-Muestra la ayuda del comando.
+Display commands help.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### commandHelpWikiExport
 
-Exporta la ayuda de los comandos a un archivo Wiki de GitHub.
+Export commands help to a GitHub Wiki file.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Ruta de archivo donde exportar.
+* `string` / `path` : File path where export.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### curlGetFile
 
-Descarga un archivo remoto desde una URL HTTP o HTTPS. (Requiere cURL instalado en PHP.)
+Download a remote file from a HTTP or HTTPS URL. (Requires cURL installed in PHP.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `url` : URL del archivo a descargar.
+* `string` / `url` : URL of the file to download.
 
-#### Respuestas
+#### Responses
 
-* `booelan` / `ok` : TRUE si la descarga fue bien.
-* `string` / `msg` : Si hubo un error este contiene el mensaje de error.
-* `string` / `file` : Si la descarga fue bien, contiene la ruta al archivo descargado. Por favor, borre el archivo temporal cuando termine con él.
+* `booelan` / `ok` : TRUE if the download is OK.
+* `string` / `msg` : If download error this contains the error message.
+* `string` / `file` : If download ok, contains the downloaded file path. Please remove the temporal file when finish with it.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### delBooting
 
-Borra un comando del proceso de arranque.
+Delete a command from boot process.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `uid` : ID de referencia del comando de arranque.
+* `string` / `uid` : Reference ID of the boot command.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### delNode
 
-Borra un nodo.
+Delete a node.
 
-#### Parámetros
+#### Parameters
 
-* `integer` / `nid` : ID del nodo a borrar.
-* `string` / `nodetype` : Origen del tipo de nodo.
+* `integer` / `nid` : Node ID to erase.
+* `string` / `nodetype` : Node type is from.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : True/False nodo borrado
-* `string` / `msg` : Si hubo error, es el mensaje acerca del error
+* `boolean` / `ok` : True/False node erased
+* `string` / `msg` : If error, it's a message about error
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### delNodeField
 
-Borra un campo de nodo. Necesita permiso de borrado sobre el tipo de nodo.
+Erase a node field. It need delete permission over the node type.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Nombre del tipo de nodo
-* `string` / `name` : Nombre del campo de nodo a borrar
+* `string` / `nodetype` : Node type name
+* `string` / `name` : Node field name to erase
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### delNodeType
 
-Borra un tipo de nodo. Nota: Este comando altera el limite de ejecución y lo reinicia al valor por defecto de php.ini.
+Erase a node type. Note: This command alter the execution time limit and reset it to the php.ini default value.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Tipo de nodo a borrar.
+* `string` / `name` : Node type to erase.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### delPage
 
-Borrar una página.
+Del a page.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : ID de página.
+* `string` / `name` : ID of page.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### delUrl
 
-Borra URL de la lista rewrite.
+Del URL to the rewrite list.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `url` : La URL a borrar, relativa a la raíz. Ej. home para http://127.0.0.1/home
+* `string` / `url` : The URL to erase, relative at root. Ex. home to http://127.0.0.1/home
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### delUser
 
-Borrar un usuario por su ID o correo.
+Delete a user by ID or mail.
 
-#### Parámetros
+#### Parameters
 
-* `integer` / `uid` : El id de usuario.
-* `string` / `mail` : El correo de usuario.
+* `integer` / `uid` : The user id.
+* `string` / `mail` : The user mail.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### echo
 
@@ -755,49 +755,49 @@ Echo the parameters to HTML. This command allow see parameters that come to a co
 
 ###### (Designed to be a communication interface.)
 
-#### Parámetros
+#### Parameters
 
 * `args` / `any` : Some parameters.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### echoHTML
 
-Evalua, muestra, código HTML+PHP.
+Eval, echo, a HTML+PHP code
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `html` : Cadena a evaluar.
+* `string` / `html` : String to evaluate.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### echoJson
 
-Muestra al navegador la representación JSON de los parámetros, intenta cambiar la cabecera HTTP al tipo de contenido application/json.
+Echo to browser the JSON representation of parameters, try to change the HTTP header to Content-type: application/json.
 
 ###### (Do a direct output to the client.)
 
 ###### (Designed to be a communication interface.)
 
-#### Parámetros
+#### Parameters
 
-* `args` / `some` : Puede recibir cualquier cantidad de parametros.
+* `args` / `some` : It can receive any amount of parameters.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### echoSimpleXML
 
@@ -807,126 +807,126 @@ Echo to browser the XML representation of parameters, try to change the HTTP hea
 
 ###### (Designed to be a communication interface.)
 
-#### Parámetros
+#### Parameters
 
-* `args` / `some` : Puede recibir cualquier cantidad de parametros.
+* `args` / `some` : It can receive any amount of parameters.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### echoText
 
-Muestra al navegador la representación print_r() de los parámetros, intenta cambiar la cabecera HTTP al tipo de contenido text/plain.
+Echo to browser the print_r() representation of parameters, try to change the HTTP header to Content-type: text/plain.
 
 ###### (Do a direct output to the client.)
 
 ###### (Designed to be a communication interface.)
 
-#### Parámetros
+#### Parameters
 
-* `args` / `some` : Puede recibir cualquier cantidad de parametros.
+* `args` / `some` : It can receive any amount of parameters.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### endSession
 
-Cerrar la sesión de usuario.
+Close the user session.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### execForm
 
-Muestra un formulario para ejecutar un comando.
+Show a form to execute a command.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### executeCommandOnline
 
-Muestra un formulario para definir el comando a ejecutar.
+Show a form to define the command to execute.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `post` : Parámetros POST codificados como cadena.
+* `string` / `post` : Post's parameters encoded as string.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### fileMkdir
 
 Create a new folder in server.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `path` : Path to create.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### fileRm
 
 Remove a file from server.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `path` : File path to remove.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### formatFieldBool
 
-Formatea campo booleano como lectura o escritura.
+Format boolean field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldCRUD
 
@@ -934,26 +934,26 @@ Format nodesec field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldCRUDAll
 
@@ -961,26 +961,26 @@ Format nodesec all segment field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldCRUDGroup
 
@@ -988,26 +988,26 @@ Format nodesec owner group field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldCRUDOwner
 
@@ -1015,724 +1015,724 @@ Format nodesec owner field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldDate
 
-Formatea un campo datetime a leer o escribir como fecha.
+Format datetime field to read or write how date.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldDouble
 
-Formatea un campo decimal para leer o escribir.
+Format decimal field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldHtmltext
 
-Formatea un campo de texto HTML para leer o escribir.
+Format HTML text field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldInteger
 
-Formatea un campo entero para lectura o escritura.
+Format integer field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldLongtext
 
-Formatea un campo de texto largo para lectura o escritura.
+Format longtext field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldPassword
 
-Formatea un campo de clave para lectura o escritura.
+Format password field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### formatFieldString
 
-Formatea un campo de cadena para lectura o escritura.
+Format string field to read or write.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `fieldname` : Nombre de campo del control de formulario.
-* `boolean` / `toread` : El llamador necesita un formulario de lectura.
-* `boolean` / `towrite` : El llamador necesita un formulario de escritura.
-* `string` / `value` : Valor de campo.
-* `integer` / `length` : Longitud máxima de campo.
-* `boolean` / `required` : Es un campo requerido.
-* `boolean` / `readonly` : Es un campo de solo lectura.
-* `boolean` / `system` : Es un campo de sistema, no permite escritura.
-* `boolean` / `multivalued` : Es un campo multivalor.
-* `string` / `default` : Valor por defecto.
-* `string` / `label` : Etiqueta.
-* `string` / `help` : Ayuda a escribir formularios.
+* `string` / `fieldname` : Field name to the form control.
+* `boolean` / `toread` : Caller need a read form.
+* `boolean` / `towrite` : Caller need a write form.
+* `string` / `value` : Field value.
+* `integer` / `length` : Field max length.
+* `boolean` / `required` : Is a required field.
+* `boolean` / `readonly` : Is a read only field.
+* `boolean` / `system` : Is a system field, it isn't allow write.
+* `boolean` / `multivalued` : Is a multi valued field.
+* `string` / `default` : Default value.
+* `string` / `label` : Label.
+* `string` / `help` : Help to write forms.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getBaseJS
 
-Muestra recursos base de javascript con una cabecera de tipo de contenido application/javascript.
+Echo base javascript assets with a content-type header of application/javascript.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getBlocksFromTemplate
 
-Interpreta una plantilla de página y devuelve sus espacios de bloques.
+Parse a page template and return her blocks places.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `page` : Página XML a interpretar
+* `string` / `page` : XML page to parse
 
-#### Respuestas
+#### Responses
 
-* `array` / `blocks` : Lista de espacios de bloques.
+* `array` / `blocks` : Array of blocks places.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getCommandHelp
 
-Lista de ayudas de comandos.
+Command's help as array.
 
-#### Respuestas
+#### Responses
 
-* `array` / `help` : Ayuda agrupada por rutas bin. array('bin/html' => array...)
+* `array` / `help` : Help grouped by bin path. array('bin/html' => array...)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getCommandList
 
-Lista de comandos como array filtrados por el parámetro startby.
+Command's list as array filter by startby parameter.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `startby` : Filtrar por el comienzo del nombre de comando.
+* `string` / `startby` : Filter by start of command name.
 
-#### Respuestas
+#### Responses
 
-* `array` / `commands` : Lista de resultados
+* `array` / `commands` : Result list
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNode
 
-Devuelve el contenido del nodo.
+Return the node content.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo.
-* `integer` / `node` : ID de nodo.
+* `string` / `nodetype` : Node type.
+* `integer` / `node` : Node ID.
 
-#### Respuestas
+#### Responses
 
-* `array` / `node` : Array con el contenido del nodo indexado por el nombre de campo.
+* `array` / `node` : Array with node content indexed by field name.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNodeHtml
 
-Muestra el contenido del nodo como HTML.
+Show node content in HTML.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo.
-* `integer` / `node` : ID de nodo.
+* `string` / `nodetype` : Node type.
+* `integer` / `node` : Node ID.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNodeTypeDef
 
-Obtiene array de definición como tipo de nodo.
+Get array definition of node type.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Nombre del tipo de nodo
+* `string` / `nodetype` : Node type name
 
-#### Respuestas
+#### Responses
 
-* `integer` / `id` : ID del tipo de nodo
-* `string` / `name` : Nombre del tipo de nodo
-* `boolean` / `locked` : True/False, ¿es un tipo de nodo del sistema?
-* `string` / `label_field` : Nombre del campo usado como etiqueta para listados.
-* `array` / `fields` : Array con definiciones de campo. Cada campo es un array con estos elementos: 'name', 'type', 'iskey', 'len', 'required', 'readonly', 'locked', 'default', 'label', 'help', 'multi'.
-* `datetime` / `created` : Fecha de creación.
-* `integer` / `creator_node_user` : ID del creador.
-* `datetime` / `modified` : Fecha de modificación.
-* `integer` / `modifier_node_user` : ID del modificador.
-* `integer` / `user_owner` : ID del usuario propietario.
-* `integer` / `group_owner` : ID del grupo propietario.
-* `integer` / `access` : Banderas de acceso. (nodesec)
+* `integer` / `id` : Node type ID
+* `string` / `name` : Node type name
+* `boolean` / `locked` : True/false, is a system node type?
+* `string` / `label_field` : Name of field used how label to lists.
+* `array` / `fields` : Array with field's definitions. Each field is a array with this elements: 'name', 'type', 'iskey', 'len', 'required', 'readonly', 'locked', 'default', 'label', 'help', 'multi'.
+* `datetime` / `created` : Creation date.
+* `integer` / `creator_node_user` : Creator ID.
+* `datetime` / `modified` : Modification date.
+* `integer` / `modifier_node_user` : Modifier ID.
+* `integer` / `user_owner` : ID of owner user.
+* `integer` / `group_owner` : ID of owner group.
+* `integer` / `access` : Access flags. (nodesec)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNodeTypeDefHtml
 
-Muestra la definición de un tipo de nodo.
+Display definition of node type.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Nombre del tipo de nodo
+* `string` / `nodetype` : Node type name
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNodeTypeId
 
-Busca el ID de tipo de nodo por nombre
+Search ID of node type by name
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Nombre del tipo de nod a buscar.
+* `string` / `name` : Node type name to search.
 
-#### Respuestas
+#### Responses
 
-* `integer` / `id` : ID del tipo de nodo. False si no encontrado.
+* `integer` / `id` : ID of the node type. False if not found.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNodeTypeList
 
-Devuelve una lista de tipos de nodos.
+Return a list of node types.
 
-#### Respuestas
+#### Responses
 
-* `array` / `types` : Array con nombres de tipos de nodos.
+* `array` / `types` : Array with node type names.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getNodes
 
-Devuelve una lista de nodos de un tipo de nodo. Todos los nombres de campo deben encerrarse con '´'
+Return list of nodes from a node type. All field's names must be enclosed with '`'
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo.
-* `boolean` / `count` : Booleano, Si true entonces devuelve un número, en un campo 'amount', de nodos pero sin datos del nodo.
-* `string` / `fields` : Lista de cadenas separadas por comas. Opcional, por defecto '*'.
-* `string` / `where` : Condicion where.
-* `string` / `order` : Campos ordenados por.
-* `string` / `group` : Campos agrupados por.
-* `integer` / `offset` : Indice del primer nodo a devolver. Opcional, por defecto 0.
-* `integer` / `length` : Número de nodos a devolver desde el offset. Opcional, por defecto 100.
+* `string` / `nodetype` : Node type.
+* `boolean` / `count` : Bool, If true then return number, in a 'amount' field, of nodes but without node data.
+* `string` / `fields` : Comma separated string list. Optional, default '*'.
+* `string` / `where` : Where condition.
+* `string` / `order` : Order by fields.
+* `string` / `group` : Group by fields.
+* `integer` / `offset` : Index of first node to return. Optional, default 0.
+* `integer` / `length` : Number of nodes to return from the offset. Optional, default 100.
 
-#### Respuestas
+#### Responses
 
-* `array` / `rs` : Array del nodo con la ID como indice. Campos multivalor serán devueltos como array de IDs relacionadas.
+* `array` / `rs` : Node array with the ID how index. Multivalued fields will be returned how related ID's array.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getPages
 
 Get the list of page definitions.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### getRWUrls
 
-Devuelve una lista completa de URLs reescritas.
+Return a complete list of URL rewrites.
 
-#### Respuestas
+#### Responses
 
-* `array` / `list` : Lista de URLs
+* `array` / `list` : List of URLs
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getSession
 
-Devuelve datos de sesión de usuario. Peligro! Puede contener información sensible.
+Return user session data. Warning! It can display sensible data.
 
-#### Respuestas
+#### Responses
 
-* `array` / `data` : Array de sesión
+* `array` / `data` : Session array
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### getVersion
 
-Devuelve la versión de Pharinix.
+Return Pharinix version.
 
-#### Respuestas
+#### Responses
 
-* `string` / `version` : Versión de Pharinix.
-* `string` / `meta` : Información de meta datos.
+* `string` / `version` : Pharinix version.
+* `string` / `meta` : Meta data information.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### gettextCoreExtract
 
-Escanea Pharinix para encontrar texto en funciones gettext: __(), __e(), n__(), n__e(), p__(), p__e(). Esto explora todos los archivos PHP y JS.
+Scan Pharinix to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP and JS files.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `language` : Código de idioma del archivo.
-* `string` / `reportMsgidBugsTo` : Información de contacto donde reportar fallos de traducción.
-* `string` / `lastTranslator` : Nombre y correo del último traductor.
-* `string` / `languageTeam` : Equipo de idioma.
+* `string` / `language` : Language code of the file.
+* `string` / `reportMsgidBugsTo` : Contact information to report translation bugs.
+* `string` / `lastTranslator` : Last translator name and mail.
+* `string` / `languageTeam` : Language team.
 
-#### Respuestas
+#### Responses
 
-* `array` / `info` : Información sobre cada directorio escaneado.
+* `array` / `info` : Information about each folder scan.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextExtract
 
-Escanea un directorio para encontrar texto en funciones gettext: __(), __e(), n__(), n__e(), p__(), p__e(). Esto explora todos los archivos PHP, HTML, HTM y JS, los archivos HTML y HTM serán explorados como archivos PHP, por favor, no inserte JavaScript en él.
+Scan a folder to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP, HTML, HTM and JS files, HTML and HTM files will be explored how a PHP file, please, don't insert JavaScript in it.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Ruta raíz de archivo a escanear, relativa al directorio raíz de Pharinix.
-* `string` / `language` : Código de idioma del archivo.
-* `string` / `projectIdVersion` : Versión de software traducida.
-* `string` / `reportMsgidBugsTo` : Información de contacto donde reportar fallos de traducción.
-* `string` / `lastTranslator` : Nombre y correo del último traductor.
-* `string` / `languageTeam` : Equipo de idioma.
-* `string` / `po` : Archivo PO donde escribir resultados.
+* `string` / `path` : Root file path to scan, relative to Pharinix root folder.
+* `string` / `language` : Language code of the file.
+* `string` / `projectIdVersion` : Translated software version.
+* `string` / `reportMsgidBugsTo` : Contact information to report translation bugs.
+* `string` / `lastTranslator` : Last translator name and mail.
+* `string` / `languageTeam` : Language team.
+* `string` / `po` : PO file where write results.
 
-#### Respuestas
+#### Responses
 
-* `string` / `previous` : Número de elementos antes del escaneado.
-* `string` / `items` : Número de elementos despues del escaneado.
+* `string` / `previous` : Number of items before scan.
+* `string` / `items` : Number of items after scan.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextGetCoreTranslation
 
-Devuelve todos los elementos de traducción de Pharinix.
+Return all Pharinix translation items.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `language` : Código de idioma.
+* `string` / `language` : Language code.
 
-#### Respuestas
+#### Responses
 
-* `string` / `items` : Lista de elementos traducidos.
+* `string` / `items` : List of items translated.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextGetTranslation
 
-Devuelve todos los elementos de traducción.
+Return all translation items.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `po` : Archivo PO a leer.
+* `string` / `po` : PO file to read.
 
-#### Respuestas
+#### Responses
 
-* `string` / `items` : Lista de elementos traducidos.
+* `string` / `items` : List of items translated.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextModExtract
 
-Escanea un módulo para encontrar texto en funciones gettext: __(), __e(), n__(), n__e(), p__(), p__e(). Esto explora todos los archivos PHP y JS.
+Scan a module to find text in gettext functions: __(), __e(), n__(), n__e(), p__(), p__e(). This explore all PHP and JS files.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `slugname` : Slugname de módulo.
-* `string` / `language` : Código de idioma del archivo.
-* `string` / `reportMsgidBugsTo` : Información de contacto donde reportar fallos de traducción.
-* `string` / `lastTranslator` : Nombre y correo del último traductor.
-* `string` / `languageTeam` : Equipo de idioma.
+* `string` / `slugname` : Module slug name.
+* `string` / `language` : Language code of the file.
+* `string` / `reportMsgidBugsTo` : Contact information to report translation bugs.
+* `string` / `lastTranslator` : Last translator name and mail.
+* `string` / `languageTeam` : Language team.
 
-#### Respuestas
+#### Responses
 
-* `array` / `info` : Información sobre cada directorio escaneado.
+* `array` / `info` : Information about each folder scan.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextModNodeTypeExtract
 
-Escanea un tipo de nodo de módulo para encontrar texto en literales de etiquetas y ayuda. Esto usa el archivo meta.json para seleccionar los tipos de nodo a explorar.
+Scan the module's node types to find text in labels and help literals. This use the meta.json file to select node types to explore.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `slugname` : Módulo a explorar.
-* `string` / `language` : Código de idioma del archivo.
-* `string` / `reportMsgidBugsTo` : Información de contacto donde reportar fallos de traducción.
-* `string` / `lastTranslator` : Nombre y correo del último traductor.
-* `string` / `languageTeam` : Equipo de idioma.
+* `string` / `slugname` : Module to explore.
+* `string` / `language` : Language code of the file.
+* `string` / `reportMsgidBugsTo` : Contact information to report translation bugs.
+* `string` / `lastTranslator` : Last translator name and mail.
+* `string` / `languageTeam` : Language team.
 
-#### Respuestas
+#### Responses
 
-* `string` / `previous` : Número de elementos antes del escaneado.
-* `string` / `items` : Número de elementos despues del escaneado.
+* `string` / `previous` : Number of items before scan.
+* `string` / `items` : Number of items after scan.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextNodeTypeExtract
 
-Escanea un tipo de nodo para encontrar texto en literales de etiquetas y ayuda.
+Scan a node type to find text in labels and help literals.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Explora un tipo de nodo.
-* `string` / `language` : Código de idioma del archivo.
-* `string` / `projectIdVersion` : Versión de software traducida.
-* `string` / `reportMsgidBugsTo` : Información de contacto donde reportar fallos de traducción.
-* `string` / `lastTranslator` : Nombre y correo del último traductor.
-* `string` / `languageTeam` : Equipo de idioma.
-* `string` / `po` : Archivo PO donde escribir resultados.
+* `string` / `nodetype` : Node type to explore.
+* `string` / `language` : Language code of the file.
+* `string` / `projectIdVersion` : Translated software version.
+* `string` / `reportMsgidBugsTo` : Contact information to report translation bugs.
+* `string` / `lastTranslator` : Last translator name and mail.
+* `string` / `languageTeam` : Language team.
+* `string` / `po` : PO file where write results.
 
-#### Respuestas
+#### Responses
 
-* `string` / `previous` : Número de elementos antes del escaneado.
-* `string` / `items` : Número de elementos despues del escaneado.
+* `string` / `previous` : Number of items before scan.
+* `string` / `items` : Number of items after scan.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### gettextSetCoreTranslation
 
-Guarda una traducción y compila en un archivo MO.
+Save a translation and compile in a MO file.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `language` : Código de idioma.
-* `string` / `original` : Texto, inglés, original.
-* `string` / `translation` : Texto traducido.
+* `string` / `language` : Language code.
+* `string` / `original` : Orinignal, english, text.
+* `string` / `translation` : Tranlated text.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si fue bien.
+* `boolean` / `ok` : TRUE if ok.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### goHome
 
-Redirecciona el navegador al inicio.
+Redirect the browser to home.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### goTo
 
-Ejecuta un comando y redirecciona el navegador a una URL 'local'.
+Execute a command and redirect the browser to a 'local' URL.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `gtpath` : La ruta URL a la que ir. Ej. 'help/console' para ir a la consola.
-* `string` / `cmd` : Un comando opcional para ejecutarlo antes de ir a la URL.
-* `args` / `any` : Cualquier cantidad de parametros a pasar al comando.
+* `string` / `gtpath` : The URL path to go to. Ex. 'help/console' to go to the console.
+* `string` / `cmd` : A optional command to execute before go to the URL.
+* `args` / `any` : Any number of parameters to pass to the command.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### hooksAddPermanent
 
 Add a permanent hook handler.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `hook` : The hook to hand.
 * `string` / `file` : File path with the handler code.
 * `string` / `func` : Function or method that handle the hook. Ex. foo, or clas::foo
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### hooksDelPermanent
 
 Remove a permanent hook handler.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `hook` : The hook to hand.
 * `string` / `file` : File path with the handler code.
 * `string` / `func` : Function or method that handle the hook. Ex. foo, or clas::foo
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### hooksGetRegistered
 
-Obtener información sobre los manejadores de hook registrados.
+Get info about registered hook handlers.
 
-#### Respuestas
+#### Responses
 
-* `array` / `hooks` : Listado de Hooks.
+* `array` / `hooks` : Hooks list.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### iconsList
 
-Muestra una lista de iconos de referencia.
+Display reference icon's list.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### inlineExitRootForm
 
@@ -1740,11 +1740,11 @@ Muestra una lista de iconos de referencia.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### inlineGetRootForm
 
@@ -1752,11 +1752,11 @@ Muestra una lista de iconos de referencia.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### inlineLoginForm
 
@@ -1764,11 +1764,11 @@ Muestra una lista de iconos de referencia.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### inlineLogoutForm
 
@@ -1776,11 +1776,11 @@ Muestra una lista de iconos de referencia.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### inlineSubNodeTypesForm
 
@@ -1788,11 +1788,11 @@ Muestra una lista de iconos de referencia.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### install
 
@@ -1800,7 +1800,7 @@ Install Pharinix
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `root` : Root user email.
 * `string` / `rootpass` : Root user password.
@@ -1809,248 +1809,248 @@ Install Pharinix
 * `string` / `dbuser` : MySQL user.
 * `string` / `dbpass` : MySQL password.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### isBasicNodeFieldType
 
-Identifica un campo de tipo de nodo como tipo básico o si es una referencia a otro tipo de nodo.
+Identify a field's node type how basic type or it's a reference to another node type.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `type` : El tipo de nodo a probar.
+* `string` / `type` : The type name to test.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `basic` : True/False es un tipo básico
+* `boolean` / `basic` : True/False is a basic type
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### isUrl
 
-Consulta la lista de reescritura y devuelve si la url está reescrita.
+Query the rewrite list and return if the url is rewrited.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `url` : La URL a probar.
+* `string` / `url` : The URL to test.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si la URL existe.
+* `boolean` / `ok` : TRUE if the URL exist.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### listBooting
 
-Obtener la lista de comandos del proceso de arranque.
+Get a list of commands from boot process.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### localSQLExec
 
-Hace una consultar diractamente a la base de datos local. IMPORTANE: Este comando es muy peligroso !! Protegelo con unos permisos restrictivos, solo root debe ejecutarlo.
+Do a direct query to the local data base. IMPORTANT: This command is so dangerous !! Protect it with restrictive permissions, only root must execute it.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `sql` : Consulta.
+* `string` / `sql` : Query.
 
-#### Respuestas
+#### Responses
 
-* `array` / `recordset` : Array con los resultados.
+* `array` / `recordset` : Array with results.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### logClear
 
 Clear a file.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `path` : File path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### logTail
 
 Output the last part of file.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `path` : File path.
 * `integer` / `n` : Number of lines, default 25.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### lpClose
 
-Cerrar un monitor de proceso.
+Close a monitor process.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `id` : ID de monitor.
+* `string` / `id` : Monitor ID.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si existe y está cerrado.
+* `boolean` / `ok` : TRUE if exist and it's closed.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### lpDemo
 
-Inicia un proceso de larga duración para permitir ver Monitor en vivo.
+Start a long time process to allow see Monitor alive.
 
-#### Parámetros
+#### Parameters
 
-* `integer` / `step` : Segundos dormido en cada paso. Esta demo tiene 100 pasos.
+* `integer` / `step` : Sleep seconds in each step. This demo have 100 steps.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### lpRead
 
-Leer el estado de un monitor de proceso.
+Read the state of a monitor process.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `id` : ID de monitor.
+* `string` / `id` : Monitor ID.
 
-#### Respuestas
+#### Responses
 
-* `object` / `monitor` : Objecto monitor.
+* `object` / `monitor` : Monitor object.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### lpReadAll
 
-Leer todos los monitores de proceso activos.
+Read all active monitors process.
 
-#### Parámetros
+#### Parameters
 
-* `boolean` / `content` : ¿Quieres el estado támbien?
+* `boolean` / `content` : Like you state too?
 
-#### Respuestas
+#### Responses
 
-* `array` / `monitors` : Listado de objectos monitores.
+* `array` / `monitors` : List of monitors objects.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### lpStart
 
-Iniciar un nuevo monitor de proceso. Los monitores son compatibles con el modo seguro. Solo usuarios con sesión iniciada pueden usar este comando.
+Start a new monitor process. Monitors are safe mode compatible. Only login users can call this command.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `label` : Etique de proceso global.
+* `string` / `label` : Global process label.
 
-#### Respuestas
+#### Responses
 
-* `object` / `monitor` : Objeto monitor. La ID está en el atributo id.
+* `object` / `monitor` : Monitor object. The ID is in the id attribute.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### lpViewer
 
-Visor HTML de monitor de procesos.
+HTML monitor process viewer.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### man
 
-Obtiene ayuda sobre un comando como array. Ej. man('cmd' => 'man'). Obtiene esta ayuda.
+Get help about a command how array. Ex. man ('cmd' => 'man'). Get this help.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : El comando a consultar.
+* `string` / `cmd` : The command to query.
 
-#### Respuestas
+#### Responses
 
-* `array.` / `help` : El array de ayuda.
+* `array.` / `help` : The help array.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### manHTML
 
-Muestra ayuda sobre un comando como HTML. Ej. manHTML('cmd' => 'manHTML'), muestra esta ayuda.
+Echo help about a command how HTML. Ex. manHTML ('cmd' => 'manHTML'), echo this help.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : El comando a consultar.
+* `string` / `cmd` : The command to query.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### manHelpOnline
 
-Muestra un formulario para obtener ayuda sobre un comando.
+Show a form to get help about a command.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### menuInlineToHTML
 
@@ -2058,17 +2058,17 @@ Default inline navigation bar
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### mnuAdd
 
 Add a new menu option.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `slugname` : A required unique name used how reference
 * `bool` / `isbrand` : Show this option how a menu title, or brand
@@ -2078,7 +2078,7 @@ Add a new menu option.
 * `bool` / `issudoed` : Show option if the user is root
 * `string` / `linkto` : URL linked from this option, if set value 'command' it execute the command, and parameters, associated
 * `integer` / `parent` : Owner option
-* `string` / `title` : Una cadena de titulo para este nodo.
+* `string` / `title` : A title string for this node.
 * `bool` / `isloged` : Show option if the user is logged
 * `longtext` / `params` : Command parameters if linkto value is 'command'
 * `string` / `cmd` : Command to execute if linkto value is 'command'
@@ -2087,26 +2087,26 @@ Add a new menu option.
 * `integer` / `order` : Order value, 0 first.
 * `string` / `aling` : Menu alignment, it could be center, left or right
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### mnuDel
 
 Remove a menu option.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `slugname` : A required unique name used how reference
 * `boolean` / `recursive` : If TRUE remove submenus too. Default FALSE.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### mnuRenderBrand
 
@@ -2114,15 +2114,15 @@ Render a menu in HTML how brand items.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `menu` : Menu ID, slugname, to render.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### mnuRenderHead
 
@@ -2130,15 +2130,15 @@ Render a menu in HTML how inline navigation bar
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `menu` : Menu ID, slugname, to render.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### mnuRenderList
 
@@ -2146,179 +2146,179 @@ Render a menu in HTML how unorderer list.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `menu` : Menu ID, slugname, to render.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### modGetMeta
 
-Obtiene los meta datos de un módulo.
+Get meta data from a module.
 
-#### Parámetros
+#### Parameters
 
-* `slugname` : Nombre del módulo.
+* `slugname` : Module name.
 
-#### Respuestas
+#### Responses
 
-* `array` / `meta` : Meta información del módulo
+* `array` / `meta` : Module meta information.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### modGetPath
 
-Obtiene la ruta de instalación de un módulo.
+Get the instalation path of a module.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Nombre del módulo.
+* `string` / `name` : Module name.
 
-#### Respuestas
+#### Responses
 
-* `string` / `path` : Ruta del módulo.
+* `string` / `path` : Module path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### modGetVersion
 
-Obtiene la versión de un módulo.
+Get the version of a module.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Nombre del módulo.
+* `string` / `name` : Module name.
 
-#### Respuestas
+#### Responses
 
-* `string` / `ver` : Versiòn del módulo.
+* `string` / `ver` : Module version.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### modInstall
 
-Instala un módulo.
+Install a module.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Ruta opcional donde instalar el módulo, relativa al directorio raíz de Pharinix. Si no se define la ruta por defecto es 'usr/'
-* `string` / `zip` : Ruta al archivo ZIP con el nuevo módulo.
+* `string` / `path` : Optional path where install the module, relative to Pharinix root path. If not defined the default path is 'usr/'
+* `string` / `zip` : Path to the ZIP file with the new module.
 
-#### Respuestas
+#### Responses
 
-* `booelan` / `ok` : TRUE si la instalación tuvo exito.
-* `string` / `msg` : Si hubo errores de instalación contiene el mensaje de error.
-* `string` / `path` : Si la intalación fue bien contiene la ruta de instalación.
+* `booelan` / `ok` : TRUE if the installation is OK.
+* `string` / `msg` : If install error this contains the error message.
+* `string` / `path` : If install ok contains the install path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### modInstallFromGitHub
 
-Instala un módulo desde un proyecto GitHub, debe ser a partir del archivo ZIP de un tag release. (Requiere cURL.)
+Install a module from GitHub project, it must be from a tag release ZIP file. (Requires cURL.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Ruta opcional donde instalar el módulo, relativa al directorio raíz de Pharinix. Si no se define la ruta por defecto es 'usr/'
-* `string` / `url` : URL del archivo ZIP de GitHub del módulo­.
+* `string` / `path` : Optional path where install the module, relative to Pharinix root path. If not defined the default path is 'usr/'
+* `string` / `url` : URL of the module's GitHub ZIP file.
 
-#### Respuestas
+#### Responses
 
-* `booelan` / `ok` : TRUE si la instalación tuvo exito.
-* `string` / `msg` : Si hubo errores de instalación contiene el mensaje de error.
-* `string` / `path` : Si la intalación fue bien contiene la ruta de instalación.
+* `booelan` / `ok` : TRUE if the installation is OK.
+* `string` / `msg` : If install error this contains the error message.
+* `string` / `path` : If install ok contains the install path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### modInstallFromLocalFolder
 
 Install a module from a local folder.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `path` : Ruta opcional donde instalar el módulo, relativa al directorio raíz de Pharinix. Si no se define la ruta por defecto es 'usr/'
+* `string` / `path` : Optional path where install the module, relative to Pharinix root path. If not defined the default path is 'usr/'
 * `string` / `folder` : Path to the folder with the new module.
 
-#### Respuestas
+#### Responses
 
-* `booelan` / `ok` : TRUE si la instalación tuvo exito.
-* `string` / `msg` : Si hubo errores de instalación contiene el mensaje de error.
-* `string` / `path` : Si la intalación fue bien contiene la ruta de instalación.
+* `booelan` / `ok` : TRUE if the installation is OK.
+* `string` / `msg` : If install error this contains the error message.
+* `string` / `path` : If install ok contains the install path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### modInstalled
 
-Lista los módulos instalados. Solo root puede leer la lista desde la base de datos.
+List installed modules. Only root can read the list from the database.
 
-#### Respuestas
+#### Responses
 
-* `array` / `modules` : Lista de módulos.
+* `array` / `modules` : List of modules.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### modUninstall
 
-Borrar un módulo.
+Remove a module.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `name` : Slugname del módulo a desinstalar.
+* `string` / `name` : Slugname of the module to uninstall.
 
-#### Respuestas
+#### Responses
 
-* `booelan` / `ok` : TRUE si la desinstalación tuvo exito.
-* `string` / `msg` : Si la desinstalación falló contiene el mensaje de error.
+* `booelan` / `ok` : TRUE if the uninstallation is OK.
+* `string` / `msg` : If uninstall error this contains the error message.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### newID
 
-Devuelve la nueva cadena de ID única.
+Return a new unique ID as string.
 
-#### Respuestas
+#### Responses
 
-* `string` / `id` : La nueva cadena de ID única.
+* `string` / `id` : The new unique ID string.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### nodeList
 
@@ -2326,90 +2326,90 @@ List nodes.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Origen del tipo de nodo.
-* `string` / `fields` : Lista de cadenas separadas por comas. Opcional, por defecto '*'.
-* `string` / `where` : Condicion where.
-* `string` / `order` : Campos ordenados por.
-* `string` / `group` : Campos agrupados por.
-* `integer` / `offset` : Indice del primer nodo a devolver. Opcional, por defecto 0.
-* `integer` / `length` : Número de nodos a devolver desde el offset. Opcional, por defecto 100.
+* `string` / `nodetype` : Node type is from.
+* `string` / `fields` : Comma separated string list. Optional, default '*'.
+* `string` / `where` : Where condition.
+* `string` / `order` : Order by fields.
+* `string` / `group` : Group by fields.
+* `integer` / `offset` : Index of first node to return. Optional, default 0.
+* `integer` / `length` : Number of nodes to return from the offset. Optional, default 100.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### nothing
 
-No hacer nada
+Nothing to do
 
 ###### (Designed to be a communication interface.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### obfPass
 
 Obfuscate a password.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `pass` : Password to obfuscate.
 
-#### Respuestas
+#### Responses
 
 * `string` / `pass` : Raw password.
 * `string` / `obf` : Obfuscated password.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### opCacheClear
 
 Clear PHP Opcache.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### pageToHTML
 
-Transforma una página a HTML
+Transform a page to HTML
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `page` : Página a convertir, ver tabla 'url_rewrite'.
+* `string` / `page` : Page to convert, see 'url_rewrite' table.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### phpInfo
 
-Muestra la respuesta de phpInfo().
+Display phpInfo() response.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### poweredBy
 
@@ -2417,51 +2417,51 @@ Show the power by Pharinix label.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `align` : Text align: left, center, right. Default "left".
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### queryDB
 
-Hace una consulta directa a una base de datos. IMPORTANTE: Este comando es muy peligroso !! Protege este comando con permisos restrictivos, solo root debería ejecutarlo.
+Do a direct query to a data base. IMPORTANT: This command is so dangerous !! Protect it with restrictive permissions, only root must execute it.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `host` : Nombre del servidor
-* `string` / `name` : Nombre de la base de datos.
-* `string` / `user` : Nombre de usuario.
-* `string` / `pass` : Clave.
-* `string` / `sql` : Consulta.
+* `string` / `host` : DB host name.
+* `string` / `name` : Database name.
+* `string` / `user` : Username.
+* `string` / `pass` : Password.
+* `string` / `sql` : Query.
 
-#### Respuestas
+#### Responses
 
-* `array` / `recordset` : Array con los resultados.
+* `array` / `recordset` : Array with results.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### registerDebug
 
-Devuelve el contenido del registro del controlador de comandos.
+Return the content of the commandDriver register.
 
-#### Respuestas
+#### Responses
 
-* `array` / `val` : Arrat del registro del controlador de comandos.
+* `array` / `val` : The commandDriver register array.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### remoteAPICall
 
@@ -2469,91 +2469,91 @@ Call a remote API method
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `host` : Remote host to call.
-* `string` / `rcmd` : Comando a ejecutar.
+* `string` / `rcmd` : Command to execute.
 * `string` / `iface` : Remote interface type.
 * `args` / `any` : Other parameters.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### rewriteBasicList
 
-Muestra un listado de URLs de sistema.
+Echo a list of URLs in the system.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### rewriteContext
 
 Return the URLs context.
 
-#### Parámetros
+#### Parameters
 
 * `boolean` / `html` : Echo response how HTML too.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### setMyLang
 
-Configura el idioma de sesión.
+Set the session language.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `lang` : El código de idioma, si es '' entonces configura el idioma por defecto del cliente.
+* `string` / `lang` : The language code, if is '' then set the client default languages.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si fue bien.
-* `array` / `lang` : Configura el idioma de sesión.
+* `boolean` / `ok` : TRUE if ok.
+* `array` / `lang` : The session language set.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### showAreas
 
 Change the debug show_areas configuration to pageToHTML.
 
-#### Parámetros
+#### Parameters
 
 * `boolean` / `show` : True to show areas.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### sleep
 
-Duerme algunos segundos, no más de 30s.
+Sleep some seconds, no more that 30s.
 
-#### Parámetros
+#### Parameters
 
-* `integer` / `s` : Segundos a dormir, no más de 30.
+* `integer` / `s` : Seconds to sleep, no more that 30.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### smartyRender
 
@@ -2561,195 +2561,195 @@ Render a page using Smarty engine.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `page` : Optional. Page to convert, see 'url_rewrite' table.
 * `string` / `tpl` : Template file to render, Default file document.tpl.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### startSession
 
-Inicia una sesión de usuario.
+Start the user session.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `user` : Correo del usuario para iniciar sesión
-* `string` / `pass` : Clave de usuario para entrar.
+* `string` / `user` : User email to login.
+* `string` / `pass` : User password to login.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si la sesión se inició.
-* `string` / `id` : ID de sesión a usar como auth_token.
+* `boolean` / `ok` : TRUE if session started.
+* `string` / `id` : Session ID to use how auth_token.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### sudo
 
-Cambia el usuario activo sin salir y entrar. Este es el único metodo para obtener acceso como root, super adminitración. Un usuario puede hacer sudo cuando tiene el grupo sudoers.
+Change active user without logout and login. This is the unique method to get root access, super administration. A user can do sudo when it have sudoers group.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `user` : Correo del usuario a suplantar. Root es 'root@localhost'. Si este parámetro está vacío entonces salimos de sudo.
+* `string` / `user` : User email to supplant. Root is 'root@localhost'. If this parameter is empty then we exit sudo.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si la sesión se inició.
+* `boolean` / `ok` : TRUE if session started.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: sudoers
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: sudoers
+* `Flags`: Owner: Group:Execute All:
 
 ### templateEditor
 
-Mostrar rejilla de edición de plantilla
+Show template grid editor.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### templateEditorList
 
-Muestra una lista json de plantillas. ['default', ...]}
+Echo a json list of templates. ['default', ...]}
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### templateEditorSave
 
-Guarda una plantilla de usuario desde el editor de plantillas.
+Save a user template from the template editor.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `tpl` : HTML de definición de plantilla codificada en base 64.
-* `string` / `name` : Nombre de plantilla, debe ser un nombre de archivo compatible.
-* `string` / `title` : Titulo por defecto de plantilla.
-* `string` / `head` : Meta información codificada en base 64 a añadir a la cabecera HTML.
+* `string` / `tpl` : Base 64 encoded HTML definition of the template.
+* `string` / `name` : Template name, It must be a compatible file name.
+* `string` / `title` : Template default title.
+* `string` / `head` : Base 64 encoded meta information to add to the HTML head area.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si fue bien.
-* `string` / `msg` : En caso de error el mensaje de error.
+* `boolean` / `ok` : TRUE if is ok.
+* `string` / `msg` : In case of error the error message.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### templateToArray
 
-Transforma una plantilla XML a HTML, no construye bloques.
+Transform a XML template to HTML, it not build blocks.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `template` : XML a convertir
+* `string` / `template` : XML to convert
 
-#### Respuestas
+#### Responses
 
-* `string` / `name` : Nombre de plantilla.
-* `string` / `title` : Titulo de página por defecto.
-* `string` / `head` : Contenido de cabecera
-* `string` / `body` : Estructura del cuerpo HTML, es interpretada para el editor de plantilla.
+* `string` / `name` : Template name.
+* `string` / `title` : Default page title.
+* `string` / `head` : Head content
+* `string` / `body` : Body structure in HTML, it's parsed to template editor.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### textUrlEncoder
 
-Codifica/Decodifica una cadena como URL. <p>El codificador/decodificador de URL está licenciado bajo licencia Creative Commons Attribution-ShareAlike 2.0, http://creativecommons.org/licenses/by-sa/2.0/, por Eric Meyer, http://meyerweb.com/eric/tools/dencoder/.
+Encode/Decode a string as a URL.<p>The URL Decoder/Encoder is licensed under a Creative Commons Attribution-ShareAlike 2.0 License, http://creativecommons.org/licenses/by-sa/2.0/, by Eric Meyer, http://meyerweb.com/eric/tools/dencoder/.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### timeLimit
 
-Cambia el limite de tiempo de ejecución de PHP. PELIGRO: Manejar con cuidado, un mal de uso del limite de tiempo puede bloquear el servidor.
+Change the PHP execution time limit. WARNING: Handle with care, a bad use of time limit can halt the server.
 
-#### Parámetros
+#### Parameters
 
-* `integer` / `s` : Segundos del nuevo limite de tiempo de ejecución. Si es superior a 7200s, o es 0, el limite se marcará en 7200s.
+* `integer` / `s` : Seconds of new execution time limit. If is upper of 7200s, or is 0, the limit is set to 7200s.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### toJson
 
-Traduce sus parametros a una cadena JSON.
+Translate parameters to JSON string.
 
-#### Parámetros
+#### Parameters
 
-* `args` / `some` : Puede recibir cualquier cantidad de parametros.
+* `args` / `some` : It can receive any amount of parameters.
 
-#### Respuestas
+#### Responses
 
-* `string` / `json` : La cadena JSON.
+* `string` / `json` : The json string.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### trace
 
-Añade un nuevo mensaje de traza.
+Add a new trace message
 
-#### Parámetros
+#### Parameters
 
-* `string` / `command` : Executa un comando
-* `array` / `parameters` : Array de parámetros originales
-* `array` / `return` : Array de respuestas
+* `string` / `command` : Executed command
+* `array` / `parameters` : Array of original parameters
+* `array` / `return` : Array of responses
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### traceToHTML
 
-Imprimi información de traza en formato HTML.
+Print trace information in HTML format
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### translate
 
@@ -2757,87 +2757,87 @@ Translate a string.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `str` : String to translate.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### updateNode
 
-Modifica un nodo
+Update a node
 
-#### Parámetros
+#### Parameters
 
-* `string` / `nodetype` : Tipo de nodo del nodo a modificar.
-* `integer` / `nid` : ID de nodo.
-* `args` / `any` : Un parámetro por cada campo del tipo.
+* `string` / `nodetype` : Node type of node to update.
+* `integer` / `nid` : ID of node.
+* `args` / `any` : A parameter for each field of the type.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : True/False nodo modificado
-* `string` / `msg` : Si hubo error, es el mensaje acerca del error
+* `boolean` / `ok` : True/False node updated
+* `string` / `msg` : If error, it's a message about error
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### usageEnd
 
-Captura los recursos consumidos al final
+Capture final resources consumed
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### usageToHTML
 
-Imprimir recursos consumidos en formato HTML
+Print resource consume in HTML format
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### whereis
 
-Obtiene la ruta donde se encuentra el comando.
+Get path where a command is.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `cmd` : El comando a consultar.
+* `string` / `cmd` : The command to query.
 
-#### Respuestas
+#### Responses
 
-* `array.` / `path` : La ruta del comando.
+* `array.` / `path` : The command's path.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'DataTables 1.10.11'
+## Module 'DataTables 1.10.11'
 
-###### Licencia: 'MIT license'
+###### Licence: MIT license
 
-###### datatables versión 1.0, Copyright © 2008-2016, SpryMedia Ltd. - datatables.net/license, Pharinix module by Pedro Pelaez (aaaaa976@gmail.com)
+###### datatables version 1.0, Copyright © 2008-2016, SpryMedia Ltd. - datatables.net/license, Pharinix module by Pedro Pelaez (aaaaa976@gmail.com)
 
-DataTables is a plug-in for the jQuery Javascript library. It is a highly flexible tool, based upon the foundations of progressive enhancement, and will add advanced interaction controls to any HTML table. [Ver más información.](http://datatables.net/ "Ver más información.")
+DataTables is a plug-in for the jQuery Javascript library. It is a highly flexible tool, based upon the foundations of progressive enhancement, and will add advanced interaction controls to any HTML table. [See more information.](http://datatables.net/ "See more information.")
 
 
-Añade 2 comando(s):
+It add 2 command(s):
 
 ### dtList
 
@@ -2845,11 +2845,11 @@ Show table interface
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### incDataTables
 
@@ -2857,22 +2857,22 @@ Import datatable library.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'Bootstrap 3 dialog'
+## Module 'Bootstrap 3 dialog'
 
-###### Licencia: 'MIT License'
+###### Licence: MIT License
 
-###### pharinix_mod_bootstrap3_dialog versión 1.0, Copyright 2015 javanoob@hotmail.com, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### pharinix_mod_bootstrap3_dialog version 1.0, Copyright 2015 javanoob@hotmail.com, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-Make use of Bootstrap Modal more monkey-friendly. [Ver más información.](https://github.com/PSF1/pharinix_mod_bootstrap3_dialog "Ver más información.")
+Make use of Bootstrap Modal more monkey-friendly. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrap3_dialog "See more information.")
 
 
-Añade 1 comando(s):
+It add 1 command(s):
 
 ### incBS3Dialog
 
@@ -2880,22 +2880,22 @@ Print HTML includes to Bootstrap 3 dialog.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'Bootstrap modal'
+## Module 'Bootstrap modal'
 
-###### Licencia: 'Apache License Version 2.0, January 2004'
+###### Licence: Apache License Version 2.0, January 2004
 
-###### pharinix_mod_bootstrap_modal versión 2.2.6, Copyright 2012 Jordan Schroter, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### pharinix_mod_bootstrap_modal version 2.2.6, Copyright 2012 Jordan Schroter, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-Extends the default Bootstrap Modal class. Responsive, stackable, ajax and more. [Ver más información.](https://github.com/PSF1/pharinix_mod_bootstrap_modal "Ver más información.")
+Extends the default Bootstrap Modal class. Responsive, stackable, ajax and more. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrap_modal "See more information.")
 
 
-Añade 1 comando(s):
+It add 1 command(s):
 
 ### incBSModal
 
@@ -2903,22 +2903,22 @@ Print HTML includes to Bootstrap modal.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'Bootstrap dual listbox'
+## Module 'Bootstrap dual listbox'
 
-###### Licencia: 'Apache License, Version 2.0'
+###### Licence: Apache License, Version 2.0
 
-###### pharinix_mod_bootstrap_duallistbox versión 3.0.2, Copyright 2013-2014 István Ujj-Mészáros, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### pharinix_mod_bootstrap_duallistbox version 3.0.2, Copyright 2013-2014 István Ujj-Mészáros, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-Responsive dual listbox widget optimized for Twitter Bootstrap. [Ver más información.](https://github.com/PSF1/pharinix_mod_bootstrap_duallistbox "Ver más información.")
+Responsive dual listbox widget optimized for Twitter Bootstrap. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrap_duallistbox "See more information.")
 
 
-Añade 1 comando(s):
+It add 1 command(s):
 
 ### incDualListbox
 
@@ -2926,22 +2926,22 @@ Print HTML includes to duallistbox.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'Bootstrap form validator'
+## Module 'Bootstrap form validator'
 
-###### Licencia: 'MIT'
+###### Licence: MIT
 
-###### pharinix_mod_bootstrapvalidator versión 0.5.2, (c) 2013 - 2014 Nguyen Huu Phuoc, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### pharinix_mod_bootstrapvalidator version 0.5.2, (c) 2013 - 2014 Nguyen Huu Phuoc, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-The best jQuery plugin to validate form fields. Designed to use with Bootstrap 3. [Ver más información.](https://github.com/PSF1/pharinix_mod_bootstrapvalidator "Ver más información.")
+The best jQuery plugin to validate form fields. Designed to use with Bootstrap 3. [See more information.](https://github.com/PSF1/pharinix_mod_bootstrapvalidator "See more information.")
 
 
-Añade 1 comando(s):
+It add 1 command(s):
 
 ### incFormValidator
 
@@ -2949,22 +2949,22 @@ Print HTML includes to bootstrapvalidator.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'Metis Menu'
+## Module 'Metis Menu'
 
-###### Licencia: 'MIT'
+###### Licence: MIT
 
-###### pharinix_mod_metismenu versión 2.0.4, Osman Nuri Okumu?
+###### pharinix_mod_metismenu version 2.0.4, Osman Nuri Okumu?
 
-A jQuery menu plugin.  [Ver más información.](https://github.com/onokumus/metisMenu "Ver más información.")
+A jQuery menu plugin.  [See more information.](https://github.com/onokumus/metisMenu "See more information.")
 
 
-Añade 2 comando(s):
+It add 2 command(s):
 
 ### incMetisMenu
 
@@ -2972,11 +2972,11 @@ Print HTML includes to metis menu.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### mmRenderSidebar
 
@@ -2984,26 +2984,26 @@ Render a menu in HTML how sidebar navigation
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `menu` : Menu ID, slugname, to render.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'Raphaël - JavaScript Vector Library'
+## Module 'Raphaël - JavaScript Vector Library'
 
-###### Licencia: 'MIT License'
+###### Licence: MIT License
 
-###### raphael_js versión 2.1.4, Copyright © 2008-2012 Dmitry Baranovskiy (http://raphaeljs.com), Copyright © 2008-2012 Sencha Labs (http://sencha.com)
+###### raphael_js version 2.1.4, Copyright © 2008-2012 Dmitry Baranovskiy (http://raphaeljs.com), Copyright © 2008-2012 Sencha Labs (http://sencha.com)
 
-Small JavaScript library that should simplify your work with vector graphics on the web. [Ver más información.](https://github.com/PSF1/pharinix_mod_raphael "Ver más información.")
+Small JavaScript library that should simplify your work with vector graphics on the web. [See more information.](https://github.com/PSF1/pharinix_mod_raphael "See more information.")
 
 
-Añade 1 comando(s):
+It add 1 command(s):
 
 ### incRaphaelJS
 
@@ -3011,22 +3011,22 @@ Print HTML includes to Raphael JS.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'File manager'
+## Module 'File manager'
 
-###### Licencia: 'GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007'
+###### Licence: GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007
 
-###### pharinix_mod_file_manager versión 1.0, Copyright (c), 2016, Pedro Pelaez (aaaaa976@gmail.com)
+###### pharinix_mod_file_manager version 1.0, Copyright (c), 2016, Pedro Pelaez (aaaaa976@gmail.com)
 
-Pharinix file manager of folders with minimum data base usage. It use CRUD node types access management to access to files. [Ver más información.](https://github.com/PSF1/pharinix_mod_file_manager "Ver más información.")
+Pharinix file manager of folders with minimum data base usage. It use CRUD node types access management to access to files. [See more information.](https://github.com/PSF1/pharinix_mod_file_manager "See more information.")
 
 
-Añade 6 comando(s):
+It add 6 command(s):
 
 ### pfmDownload
 
@@ -3034,55 +3034,55 @@ Give download to a file if user can do it.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `string` / `path` : Virtual path.
 * `boolean` / `inline` : FALSE to force download the file to the client computer, TRUE to integrate in browser.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### pfmGetRoots
 
 Get list of root folders.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### pfmGetRootsSpace
 
 Get list of root folders, and disk space information.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### pfmMount
 
 Add a new root folder.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `path` : Real path.
 * `string` / `name` : Name to use how root.
 
-#### Respuestas
+#### Responses
 
 * `boolean` / `ok` : TRUE if ok
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### pfmShowSpace
 
@@ -3090,11 +3090,11 @@ Show list of root folders, and disk space information.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### pfmTests
 
@@ -3102,39 +3102,39 @@ Test the driver.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
-## Módulo 'phpSysInfo v 3.2.2'
+## Module 'phpSysInfo v 3.2.2'
 
-###### Licencia: 'GNU GENERAL PUBLIC LICENSE Version 2, June 1991'
+###### Licence: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
 
-###### phpsysinfo versión 1.5, Copyright (c), 1999-2008, Uriah Welcome (precision@users.sf.net), Copyright (c), 1999-2009, Michael Cramer (bigmichi1@users.sf.net), Copyright (c), 2007-2008, Audun Larsen (xqus@users.sf.net), Copyright (c), 2007-2015, Erkan Valentin, Copyright (c), 2009-2015, Mieczyslaw Nalewaj (namiltd@users.sf.net), Copyright (c), 2010-2012, Damien Roth (iysaak@users.sf.net), Pharinix mod Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### phpsysinfo version 1.5, Copyright (c), 1999-2008, Uriah Welcome (precision@users.sf.net), Copyright (c), 1999-2009, Michael Cramer (bigmichi1@users.sf.net), Copyright (c), 2007-2008, Audun Larsen (xqus@users.sf.net), Copyright (c), 2007-2015, Erkan Valentin, Copyright (c), 2009-2015, Mieczyslaw Nalewaj (namiltd@users.sf.net), Copyright (c), 2010-2012, Damien Roth (iysaak@users.sf.net), Pharinix mod Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-phpSysInfo: a customizable PHP script that displays information about your system nicely.  [Ver más información.](https://github.com/PSF1/pharinix_mod_phpsysinfo "Ver más información.")
+phpSysInfo: a customizable PHP script that displays information about your system nicely.  [See more information.](https://github.com/PSF1/pharinix_mod_phpsysinfo "See more information.")
 
 
-Añade 11 comando(s):
+It add 11 command(s):
 
 ### psiAddHost
 
-Añade un nuevo host de Pharinix a la lista de hosts, tipo de nodo 'psihost'.
+Add a new Pharinix host to host's list, node type 'psihost'.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `title` : Host label.
-* `string` / `url` : URL de host de Pharinix.
-* `string` / `user` : Nombre de usuario.
-* `string` / `pass` : Clave.
+* `string` / `url` : Pharinix host's URL.
+* `string` / `user` : Username.
+* `string` / `pass` : Password.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiAddHostForm
 
@@ -3142,11 +3142,11 @@ Show a add host form.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiAgilmonSidebar
 
@@ -3154,42 +3154,42 @@ Display host list control how HTML.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiBlock
 
-Muestra información sobre el servidor como HTML.
+Display server information how HTML.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### psiDelHost
 
 Delete a Pharinix host from host's list.
 
-#### Parámetros
+#### Parameters
 
 * `string` / `id` : Pharinix host ID.
 
-#### Respuestas
+#### Responses
 
-* `boolean` / `ok` : TRUE si fue bien.
-* `array` / `trace` : Borrar respuestas de nodo.
+* `boolean` / `ok` : TRUE if ok.
+* `array` / `trace` : Delete node responses.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiEditHostForm
 
@@ -3197,117 +3197,117 @@ Show edit host form.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `integer` / `id` : Host ID to edit.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiGetIcon
 
-Descargar un icono de sistema.
+Download a system icon.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
-* `string` / `file` : Icono del sistema en PNG a descargar.
+* `string` / `file` : PNG system icon to download.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### psiInfo
 
-Recupera información del sistema. Si phpSysInfo genera un error entonces se devuelve un array en 'errors'.
+Retrieve system information. If phpSysInfo get on error then return a array in 'errors'.
 
-#### Parámetros
+#### Parameters
 
-* `string` / `plugin` : Plugin a usar. Ver 'usr/phpsysinfo/drivers/phpsysinfo.ini'
-* `string` / `filters` : Lista separada por comas de secciones a mostrar o no. Para mostrar todas las secciones pasar '', vacio (por defecto). Cada nombre de sección, sensible a mayusculas, puede ser: Vitals, Network, Hardware, Memory, Filesystems, Mbinfo, Upsinfo.'
+* `string` / `plugin` : Plugin to use. See 'usr/phpsysinfo/drivers/phpsysinfo.ini'
+* `string` / `filters` : Comma separated list of sections to show or not. To show all sections set to '', empty (default). In case-sensitive each section name can be: Vitals, Network, Hardware, Memory, Filesystems, Mbinfo, Upsinfo.'
 
-#### Respuestas
+#### Responses
 
-* `array` / `errors` : Lista de errores.
+* `array` / `errors` : List of errors.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group:Execute All:
 
 ### psiInfoRemote
 
 Retrieve system information from remote Pharinix. If phpSysInfo get on error then return a array in 'errors'.
 
-#### Parámetros
+#### Parameters
 
 * `integer` / `hostid` : Local PSI Host ID.
-* `string` / `plugin` : Plugin a usar. Ver 'usr/phpsysinfo/drivers/phpsysinfo.ini'
-* `string` / `filters` : Lista separada por comas de secciones a mostrar o no. Para mostrar todas las secciones pasar '', vacio (por defecto). Cada nombre de sección, sensible a mayusculas, puede ser: Vitals, Network, Hardware, Memory, Filesystems, Mbinfo, Upsinfo.'
+* `string` / `plugin` : Plugin to use. See 'usr/phpsysinfo/drivers/phpsysinfo.ini'
+* `string` / `filters` : Comma separated list of sections to show or not. To show all sections set to '', empty (default). In case-sensitive each section name can be: Vitals, Network, Hardware, Memory, Filesystems, Mbinfo, Upsinfo.'
 
-#### Respuestas
+#### Responses
 
-* `array` / `errors` : Lista de errores.
+* `array` / `errors` : List of errors.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiPingRemote
 
 Do a ping to a remote host.
 
-#### Parámetros
+#### Parameters
 
 * `integer` / `hostid` : Local PSI Host ID.
 
-#### Respuestas
+#### Responses
 
 * `integer` / `secs` : Query delay in seconds
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
 ### psiUpdateHost
 
 Update a Pharinix host in host's list.
 
-#### Parámetros
+#### Parameters
 
 * `integer` / `id` : Host id.
 * `string` / `title` : Host label.
-* `string` / `url` : URL de host de Pharinix.
-* `string` / `user` : Nombre de usuario.
-* `string` / `pass` : Clave.
+* `string` / `url` : Pharinix host's URL.
+* `string` / `user` : Username.
+* `string` / `pass` : Password.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: phpsysinfo
-* `Banderas`: Propietario: Grupo:Ejecutar Todos:
+* `Owner`: root
+* `Group`: phpsysinfo
+* `Flags`: Owner: Group:Execute All:
 
-## Módulo 'User GUI'
+## Module 'User GUI'
 
-###### Licencia: 'GNU GENERAL PUBLIC LICENSE Version 2, June 1991'
+###### Licence: GNU GENERAL PUBLIC LICENSE Version 2, June 1991
 
-###### pharinix_mod_usergui versión 1.0, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
+###### pharinix_mod_usergui version 1.0, Copyright (c), 2015, Pedro Pelaez (aaaaa976@gmail.com)
 
-Pharinix visual user management. [Ver más información.]( "Ver más información.")
+Pharinix visual user management. [See more information.]( "See more information.")
 
 
-Añade 8 comando(s):
+It add 8 command(s):
 
 ### uauiAddUser
 
@@ -3315,11 +3315,11 @@ Show a add user form.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### uauiAdminUsers
 
@@ -3327,11 +3327,11 @@ Show a user management form.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### uauiEditMyAccount
 
@@ -3339,11 +3339,11 @@ Show a form to edit the current user.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### uauiEditUser
 
@@ -3351,39 +3351,39 @@ Show edit user form.
 
 ###### (Do a direct output to the client.)
 
-#### Parámetros
+#### Parameters
 
 * `integer` / `user` : User ID to edit.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### uauiGetCookies
 
 Get server cookies content.
 
-#### Respuestas
+#### Responses
 
 * `array` / `cookies` : Cookies content
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### uauiInstall
 
 Install modulo requirements.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario:Leer,Escribir,Ejecutar Grupo:Leer, Todos:
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner:Read,Write,Execute Group:Read, All:
 
 ### uauiLoginForm
 
@@ -3391,22 +3391,22 @@ Show login form.
 
 ###### (Do a direct output to the client.)
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 ### uauiNavLoginForm
 
 Show login form to integrate in navbar.
 
-#### Permisos
+#### Permissions
 
-* `Propietario`: root
-* `Grupo`: root
-* `Banderas`: Propietario: Grupo: Todos:Ejecutar
+* `Owner`: root
+* `Group`: root
+* `Flags`: Owner: Group: All:Execute
 
 
 
-Exported 196 commands by `commandHelpWikiExport` at 2016-12-22 11:59:48
+Exported 196 commands by `commandHelpWikiExport` at 2016-12-22 12:02:46
