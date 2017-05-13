@@ -1,3 +1,5 @@
+_Last note: See [/files](https://github.com/PSF1/pharinix/tree/master/files/vagrant)  folder for Vagrant instructions._
+
 To install you have two options, upload files by FTP/sFTP or by using Git.
 
 ## Direct upload (FTP/sFTP):
